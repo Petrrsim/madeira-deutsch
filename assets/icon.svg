@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>InselDeutsch</title>
+  <desc>A mountain and sun inside a speech bubble on a forest green background.</desc>
+  <rect width="512" height="512" fill="#153f36"/>
+  <path d="M169 119h174c33 0 57 25 57 57v118c0 34-24 59-57 59H232l-77 43 19-43h-5c-33 0-57-25-57-59V176c0-32 24-57 57-57Z" fill="#f7f8f2"/>
+  <circle cx="322" cy="180" r="20" fill="#e8b34e"/>
+  <path d="m151 299 79-107 50 65 34-43 48 85Z" fill="#153f36"/>
+  <path d="m209 221 21-29 22 29-20-8Z" fill="#d9eee2"/>
+  <path d="M166 321c20-12 40 12 60 0s40 12 60 0 40 12 60 0" fill="none" stroke="#153f36" stroke-width="8" stroke-linecap="round"/>
+</svg>

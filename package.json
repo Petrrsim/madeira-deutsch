@@ -1,0 +1,11 @@
+{
+  "name": "insel-deutsch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal, offline German course for Madeira tour guides.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 4173"
+  }
+}
