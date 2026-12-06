@@ -6,8 +6,8 @@ import { resolve, dirname } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = resolve(process.argv[2] || resolve(root, '../InselDeutsch.html'));
 const read = path => readFile(resolve(root, path), 'utf8');
-let [html, css, app, engine, curriculum, svg] = await Promise.all([
-  read('index.html'), read('styles.css'), read('js/app.js'), read('js/engine.js'), read('data/course.js'), read('assets/icon.svg'),
+let [html, css, app, engine, curriculum, svg, i18n] = await Promise.all([
+  read('index.html'), read('styles.css'), read('js/app.js'), read('js/engine.js'), read('data/course.js'), read('assets/icon.svg'), read('js/i18n.js'),
 ]);
 const engineNames = app.match(/import \{ ([^}]+) \} from '\.\/engine\.js';/)[1];
 app = app.replace(/^import .+;\n/gm, '');
@@ -15,7 +15,8 @@ app = app.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')
 app = app.replace("'Offline setup will finish when you are connected.'", "'This downloaded preview works locally. Use the published edition for Home Screen installation.'");
 engine = engine.replace(/^export /gm, '');
 curriculum = curriculum.replace(/^export /gm, '');
-let script = `const course = (() => {\n${curriculum}\nreturn course;\n})();\nconst { ${engineNames} } = (() => {\n${engine}\nreturn { ${engineNames} };\n})();\n${app}`;
+i18n = i18n.replace(/^import .+;\n/gm, '').replace(/^export /gm, '');
+let script = `const course = (() => {\n${curriculum}\nreturn course;\n})();\nconst { ${engineNames} } = (() => {\n${engine}\nreturn { ${engineNames} };\n})();\n${i18n}\n${app}`;
 script = script.replace(/<\/script/gi, '<\\/script');
 html = html.replace(/    <link rel="(apple-touch-icon|manifest)"[^>]+>\n/g, '');
 html = html.replace('href="./assets/icon.svg"', `href="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}"`);
