@@ -1,4 +1,4 @@
--- Run on the dedicated InselDeutsch project only.
+-- InselDeutsch's isolated table in the Other Supabase project. Applied in migration insel_deutsch_private_progress.
 create table public.insel_deutsch_progress (
   user_id uuid primary key references auth.users(id) on delete cascade,
   revision bigint not null default 1 check (revision >= 1),

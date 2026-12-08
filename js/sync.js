@@ -33,7 +33,7 @@ async function request(path, { method='GET', body, token, prefer }={}) {
     method, headers:{apikey:SYNC_KEY, 'Content-Type':'application/json',
       ...(token?{Authorization:'Bearer '+token}:{}), ...(prefer?{Prefer:prefer}:{})},
     ...(body===undefined?{}:{body:JSON.stringify(body)}), cache:'no-store',
-    signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+    signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
   });
   const result = await response.json().catch(()=>null);
   if (!response.ok) {
@@ -68,7 +68,7 @@ export function createSync({getState, apply, onStatus, canApply, ids}) {
     if(!syncConfigured || busy) return;
     busy=true; const g=++generation; setStatus('connecting');
     try {
-      const data=await request(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+      const data=await request(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent('https://petrrsim.github.io/madeira-deutsch/'):'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
       if(g!==generation)return;
       if(!data?.access_token){setStatus('confirm');return;}
       saveAuth(data); conflict=null; setStatus('waiting');
@@ -94,6 +94,8 @@ export function createSync({getState, apply, onStatus, canApply, ids}) {
     setStatus('syncing');
     try {
       const access=await token(), user=auth.user.id;
+      const previous=read(BASE_KEY);
+      if(previous?.user && previous.user!==user && meaningful(snapshot(getState()))){setStatus('accountMismatch');return;}
       const path='/rest/v1/'+TABLE+'?user_id=eq.'+encodeURIComponent(user);
       const rows=await request(path+'&select=revision,state',{token:access});
       if(g!==generation)return;
@@ -115,7 +117,7 @@ export function createSync({getState, apply, onStatus, canApply, ids}) {
         if(!canApply() || canonical(snapshot(getState()))!==canonical(local)){
           conflict=null; setStatus('waiting');return;
         }
-        apply(remote); remember(user,remoteHash);
+        apply(remote,choice); remember(user,remoteHash);
       }else if(action==='create'){
         // A competing first upload gets a 409 and must be re-read, never upserted.
         try {await request('/rest/v1/'+TABLE,{method:'POST',token:access,body:{user_id:user,state:local,revision:1},prefer:'return=minimal'});}
