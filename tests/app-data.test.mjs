@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import { course } from '../data/course.js';
 import * as engine from '../js/engine.js';
 import * as i18n from '../js/i18n.js';
+import { createSync } from '../js/sync.js';
 
 const allCards = course.lessons.flatMap(lesson => [
   ...lesson.words,
@@ -45,6 +46,7 @@ function appHarness({ withServiceWorker = false } = {}) {
   const context = {
     ...engine,
     ...i18n,
+    createSync,
     course,
     loadState: () => ({ state: engine.defaultState(), warning: null }),
     saveState: () => ({ ok: true, warning: null }),

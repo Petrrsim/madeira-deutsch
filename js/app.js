@@ -1,5 +1,6 @@
 import { course } from '../data/course.js';
 import { tr, localize, currentLanguage, setLanguage } from './i18n.js';
+import { createSync } from './sync.js';
 import { defaultState, loadState, saveState, todayKey, checkAnswer, recordAnswer, completeLesson, getStats, getDueCards, validateImport, exportProgress, toggleBookmark } from './engine.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -62,10 +63,60 @@ const app = $('#app');
 const modal = $('#modal');
 let toastTimer;
 
+const syncText = (de,en) => currentLanguage()==='de'?de:en;
+const syncClient = createSync({
+  getState:()=>state,
+  canApply:()=>!session && !modal.open,
+  ids:{lessonIds:[...lessons.keys()],cardIds:[...cards.keys()]},
+  apply:remote=>{
+    state=remote;session=null;
+    const result=saveState(state);storageWarning=result.warning||null;
+    render();
+  },
+  onStatus:()=>{
+    const section=$('#cloud-sync');
+    if(section){section.outerHTML=renderCloudSync();localize($('#cloud-sync'));}
+    const indicator=$('#sync-indicator');
+    if(indicator){const info=syncClient.getInfo();indicator.textContent=info.connected?(info.status==='synced'?'☁ ✓':info.status==='conflict'?'☁ !':'☁ …'):'☁';}
+  }
+});
+function renderCloudSync(){
+  const info=syncClient.getInfo(),t=syncText;
+  const labels={
+    idle:t('Noch nicht verbunden','Not connected'),connecting:t('Verbindung wird hergestellt …','Connecting…'),
+    confirm:t('Bestätige deine E-Mail und melde dich danach an.','Confirm your email, then sign in.'),
+    loginError:t('Anmeldung fehlgeschlagen. Prüfe deine Daten und E-Mail-Bestätigung.','Sign-in failed. Check your credentials and email confirmation.'),
+    waiting:t('Synchronisierung ausstehend','Sync pending'),syncing:t('Synchronisierung läuft …','Syncing…'),
+    synced:t('Fortschritt synchronisiert','Progress synchronized'),
+    offline:t('Offline oder Cloud nicht erreichbar. Fortschritt bleibt lokal gespeichert.','Offline or cloud unavailable. Progress remains saved locally.'),
+    signin:t('Bitte erneut anmelden.','Please sign in again.'),
+    conflict:t('Beide Geräte haben unterschiedliche Fortschritte.','Both devices have different progress.')
+  };
+  if(!info.configured)return '<section class="card settings-card" id="cloud-sync" data-i18n-skip><h2>'+icon('globe')+' '+t('Cloud-Synchronisierung','Cloud synchronization')+'</h2><p>'+t('Die Cloud ist noch nicht eingerichtet. Dein Fortschritt bleibt lokal gespeichert.','Cloud setup is not complete. Your progress remains saved locally.')+'</p></section>';
+  let content='';
+  if(!info.connected){
+    content='<p>'+t('Melde dich auf beiden Geräten mit demselben Konto an. Beginne auf dem Gerät mit deinem bisherigen Fortschritt.','Sign in on both devices with the same account. Start on the device with your existing progress.')+'</p><form id="cloud-login"><label>'+t('E-Mail','Email')+'<input name="email" type="email" required autocomplete="email" maxlength="254"></label><label>'+t('Passwort','Password')+'<input name="password" type="password" required autocomplete="current-password" minlength="8" maxlength="128"></label><div class="button-row"><button type="submit" class="button primary" name="mode" value="login">'+t('Anmelden','Sign in')+'</button><button type="submit" class="button secondary" name="mode" value="signup">'+t('Konto erstellen','Create account')+'</button></div></form>';
+  }else{
+    content='<p>'+escape(info.email)+'</p><p>'+t('XP, Lektionen, Lernserie, gemerkte Wörter und Wiederholungen werden online automatisch synchronisiert. Laufende Übungen bleiben auf dem jeweiligen Gerät.','XP, lessons, streak, saved words and reviews automatically sync online. In-progress exercises stay on each device.')+'</p><div class="button-row"><button class="button primary" data-action="sync-now">'+t('Jetzt synchronisieren','Sync now')+'</button><button class="button secondary" data-action="sync-logout">'+t('Abmelden','Sign out')+'</button></div>';
+    if(info.conflict){
+      const c=info.conflict;
+      content+='<div class="grammar-tip"><div><strong>'+t('Wähle den Fortschritt, den du behalten möchtest.','Choose which progress to keep.')+'</strong><p>'+t('Eine Sicherung der anderen Version wird zuerst heruntergeladen.','A backup of the other version will download first.')+'</p><p>'+t('Dieses Gerät: ','This device: ')+c.local.xp+' XP · '+Object.keys(c.local.lessons).length+' '+t('Lektionen','lessons')+'</p><p>'+t('Cloud: ','Cloud: ')+c.remote.xp+' XP · '+Object.keys(c.remote.lessons).length+' '+t('Lektionen','lessons')+'</p><div class="button-row"><button class="button secondary" data-action="sync-use-cloud">'+t('Cloud übernehmen','Use cloud progress')+'</button><button class="button secondary" data-action="sync-use-local">'+t('Gerät übernehmen','Use device progress')+'</button></div></div></div>';
+    }
+  }
+  return '<section class="card settings-card" id="cloud-sync" data-i18n-skip><h2>'+icon('globe')+' '+t('Cloud-Synchronisierung','Cloud synchronization')+'</h2><p role="status" aria-live="polite" class="offline-status '+(info.status==='synced'?'ready':'')+'">'+escape(labels[info.status]||labels.idle)+'</p>'+content+'</section>';
+}
+function resolveCloud(choice){
+  const c=syncClient.getInfo().conflict;if(!c)return;
+  // Preserve the discarded version before permitting an overwrite.
+  download(exportProgress(choice==='cloud'?c.local:c.remote),'insel-deutsch-conflict-backup-'+todayKey()+'.json','application/json');
+  syncClient.resolve(choice);
+}
+
 function persist() {
   const result = saveState(state);
   if (!result.ok && !storageWarning) toast(result.warning || 'Progress could not be saved. Export a backup from Settings.');
   storageWarning = result.warning || null;
+  if(result.ok)syncClient.schedule();
 }
 function saveSession() {state.activeSession = session;persist();}
 function toast(text) {const el=$('#toast');el.textContent=tr(text);el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),4200);}
@@ -92,7 +143,7 @@ function shell(content) {
     <div class="sidebar-caption">YOUR LEARNING SPACE</div><nav>${nav.map(([key,img,label])=>`<a href="#${key}" data-page="${key}" class="nav-item ${page===key?'active':''}" ${page===key?'aria-current="page"':''}>${icon(img)}<span>${label}</span>${key==='review'&&due?`<b class="nav-count">${due}</b>`:''}</a>`).join('')}</nav>
     <div class="sidebar-note"><span class="mini-flower">✳</span><strong>Made for your Madeira.</strong><p>Real places. Real guests.<br>German you can use today.</p><span class="coordinate">32.65° N &nbsp; 16.91° W</span></div>
     <div class="sidebar-bottom"><a href="#settings" data-page="settings" class="nav-item ${page==='settings'?'active':''}">${icon('settings')}<span>Settings & backup</span></a><div class="profile"><span class="avatar">${escape((state.profile.name||'P').slice(0,1).toUpperCase())}</span><div><strong>${escape(state.profile.name)}</strong><small>B1 refresher · Tour guide</small></div><span class="german-flag" aria-label="German"></span></div></div>
-  </aside><div class="main-wrap"><header class="topbar"><div class="mobile-brand">${icon('compass')} InselDeutsch</div><div class="location-label">${icon('pin')} FUNCHAL, MADEIRA <span class="topbar-dot"></span> YOUR GERMAN COMEBACK</div><div class="top-stats"><button class="small-button" style="padding:4px 8px;white-space:nowrap;min-width:0" data-action="language" aria-label="Switch interface language">${currentLanguage()==='de'?'EN':'DE'}</button><span title="Consecutive days of practice">${icon('flame')} <b>${stats.streak}</b><span class="stat-label">day${stats.streak===1?'':'s'}</span></span><span title="Total experience points">${icon('bolt')}<b>${stats.totalXp}</b><span class="stat-label">XP</span></span><button class="icon-button mobile-settings" data-page="settings" aria-label="Open settings and backup">${icon('settings')}</button></div></header>
+  </aside><div class="main-wrap"><header class="topbar"><div class="mobile-brand">${icon('compass')} InselDeutsch</div><div class="location-label">${icon('pin')} FUNCHAL, MADEIRA <span class="topbar-dot"></span> YOUR GERMAN COMEBACK</div><div class="top-stats"><button class="small-button" id="sync-indicator" data-page="settings" title="Cloud synchronization" style="padding:4px 8px;white-space:nowrap;min-width:0">${syncClient.getInfo().connected?(syncClient.getInfo().status==='synced'?'☁ ✓':'☁ …'):'☁'}</button><button class="small-button" style="padding:4px 8px;white-space:nowrap;min-width:0" data-action="language" aria-label="Switch interface language">${currentLanguage()==='de'?'EN':'DE'}</button><span title="Consecutive days of practice">${icon('flame')} <b>${stats.streak}</b><span class="stat-label">day${stats.streak===1?'':'s'}</span></span><span title="Total experience points">${icon('bolt')}<b>${stats.totalXp}</b><span class="stat-label">XP</span></span><button class="icon-button mobile-settings" data-page="settings" aria-label="Open settings and backup">${icon('settings')}</button></div></header>
   ${storageWarning?`<div class="storage-alert" role="alert">${icon('info')} ${escape(storageWarning)} <button data-page="settings">Open backup settings</button></div>`:''}
   <main id="main" class="content" tabindex="-1">${content}</main><footer class="page-footer"><span>Built for your next “Guten Tag”.</span><button data-page="settings">${icon('keyboard')} Text only · At your pace</button></footer></div>
   <nav class="mobile-nav" aria-label="Mobile navigation">${nav.map(([key,img,label])=>`<a href="#${key}" data-page="${key}" class="${page===key?'active':''}" ${page===key?'aria-current="page"':''}>${icon(img)}<span>${key==='tours'?'Tours':key==='progress'?'Progress':label}</span>${key==='review'&&due?'<i></i>':''}</a>`).join('')}</nav></div>`;
@@ -153,7 +204,7 @@ function renderProgress() {
 }
 
 function renderSettings() {
-  return `<div class="page-heading"><div><div class="eyebrow">MAKE YOURSELF AT HOME</div><h1>Your learning, your way<span class="heading-dot">.</span></h1><p>A few small settings. Then back to the good part.</p></div></div><div class="settings-grid"><section class="card settings-card"><h2>${icon('globe')} App language</h2><p>Choose the language of menus and explanations. English vocabulary meanings and translation tasks stay available.</p><div class="button-row"><button type="button" class="button ${currentLanguage()==='de'?'primary':'secondary'}" data-action="language" data-id="de" aria-pressed="${currentLanguage()==='de'}" data-i18n-skip>Deutsch</button><button type="button" class="button ${currentLanguage()==='en'?'primary':'secondary'}" data-action="language" data-id="en" aria-pressed="${currentLanguage()==='en'}" data-i18n-skip>English</button></div></section><section class="card settings-card"><h2>Your daily rhythm</h2><form id="settings-form"><label>Your first name<input name="name" maxlength="40" value="${escape(state.profile.name)}" required autocomplete="given-name"></label><label>Daily XP goal<select name="goal">${[[30,'A little · 30 XP'],[50,'Steady · 50 XP'],[100,'A good stretch · 100 XP'],[150,'Extra motivated · 150 XP']].map(([value,label])=>`<option value="${value}" ${state.profile.dailyGoal===value?'selected':''}>${label}</option>`).join('')}</select></label><p class="muted">A lesson takes about 8–12 minutes. Your goal is a nudge, not a limit.</p><button type="submit" class="button primary">Save preferences ${icon('check')}</button></form></section><section class="card settings-card"><h2>${icon('download')} Your iPhone companion</h2><p>In Safari, open this app, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. If shown, leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p><p>Launch it once while online to keep the lessons available offline. On Mac, use it in your browser or Safari’s <strong>File → Add to Dock</strong> where available.</p><div class="offline-status ${ui.offline?'ready':''}">${icon('wifi')} ${ui.offline?'Lessons are downloaded for offline use.':'Offline setup will finish when you are connected.'}</div>${ui.updateWaiting?'<button class="small-button" data-action="update">Install available app update</button>':''}</section><section class="card settings-card"><h2>${icon('book')} Keep your progress safe</h2><p>Progress is stored in this browser on this device. Your iPhone Home Screen app and your Mac have separate progress. There’s no account or automatic sync.</p><p>Export a backup, transfer it with AirDrop or Files, and import it on your other device. Import replaces that device’s progress. Clearing website data can erase local progress.</p><div class="button-row"><button class="button primary" data-action="export">${icon('download')} Export progress</button><button class="button secondary" data-action="import">${icon('upload')} Import backup</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></section><section class="card settings-card"><h2>${icon('light')} How your teacher works</h2><p>This is a complete, curated course with guided text conversations. It checks prepared answers and accepted alternatives, and gives you a model reply when you need one.</p><p>Capitalisation and punctuation don’t block you. You can type <strong>ae, oe, ue, ss</strong> for <strong>ä, ö, ü, ß</strong>. Articles still matter. A natural sentence outside the listed answers may need comparing with the model.</p><p>Hints help you learn. Unhinted recall is what advances a word in your review schedule. No hearts, no lost lives, and no microphone.</p></section><section class="card settings-card sources-card"><h2>Made for your real tours</h2><p>The routes come from TukTuking. Guiding examples are original learning material, with place details checked against the sources below. Verify current opening hours, fares, and access before a real tour.</p><div class="source-links">${course.sources.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.title)} ${icon('arrow')}</a>`).join('')}</div></section><section class="card settings-card reset-card"><h2>Start a new chapter</h2><p>Reset your local XP, streak, lessons, saved words, and review history. Export a backup first if you may want them later.</p><button class="small-button danger" data-action="reset">Reset learning progress</button></section></div><p class="build-note">InselDeutsch 1.1 · Text only · No ads · No API key · Made for Madeira</p>`;
+  return `<div class="page-heading"><div><div class="eyebrow">MAKE YOURSELF AT HOME</div><h1>Your learning, your way<span class="heading-dot">.</span></h1><p>A few small settings. Then back to the good part.</p></div></div><div class="settings-grid">${renderCloudSync()}<section class="card settings-card"><h2>${icon('globe')} App language</h2><p>Choose the language of menus and explanations. English vocabulary meanings and translation tasks stay available.</p><div class="button-row"><button type="button" class="button ${currentLanguage()==='de'?'primary':'secondary'}" data-action="language" data-id="de" aria-pressed="${currentLanguage()==='de'}" data-i18n-skip>Deutsch</button><button type="button" class="button ${currentLanguage()==='en'?'primary':'secondary'}" data-action="language" data-id="en" aria-pressed="${currentLanguage()==='en'}" data-i18n-skip>English</button></div></section><section class="card settings-card"><h2>Your daily rhythm</h2><form id="settings-form"><label>Your first name<input name="name" maxlength="40" value="${escape(state.profile.name)}" required autocomplete="given-name"></label><label>Daily XP goal<select name="goal">${[[30,'A little · 30 XP'],[50,'Steady · 50 XP'],[100,'A good stretch · 100 XP'],[150,'Extra motivated · 150 XP']].map(([value,label])=>`<option value="${value}" ${state.profile.dailyGoal===value?'selected':''}>${label}</option>`).join('')}</select></label><p class="muted">A lesson takes about 8–12 minutes. Your goal is a nudge, not a limit.</p><button type="submit" class="button primary">Save preferences ${icon('check')}</button></form></section><section class="card settings-card"><h2>${icon('download')} Your iPhone companion</h2><p>In Safari, open this app, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. If shown, leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p><p>Launch it once while online to keep the lessons available offline. On Mac, use it in your browser or Safari’s <strong>File → Add to Dock</strong> where available.</p><div class="offline-status ${ui.offline?'ready':''}">${icon('wifi')} ${ui.offline?'Lessons are downloaded for offline use.':'Offline setup will finish when you are connected.'}</div>${ui.updateWaiting?'<button class="small-button" data-action="update">Install available app update</button>':''}</section><section class="card settings-card"><h2>${icon('book')} Keep your progress safe</h2><p>${syncText('Der Fortschritt wird lokal gespeichert und bei aktivierter Cloud-Synchronisierung zwischen deinen Geräten abgeglichen.','Progress is saved locally and synchronized across devices when cloud sync is enabled.')}</p><p>Export a backup, transfer it with AirDrop or Files, and import it on your other device. Import replaces that device’s progress. Clearing website data can erase local progress.</p><div class="button-row"><button class="button primary" data-action="export">${icon('download')} Export progress</button><button class="button secondary" data-action="import">${icon('upload')} Import backup</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></section><section class="card settings-card"><h2>${icon('light')} How your teacher works</h2><p>This is a complete, curated course with guided text conversations. It checks prepared answers and accepted alternatives, and gives you a model reply when you need one.</p><p>Capitalisation and punctuation don’t block you. You can type <strong>ae, oe, ue, ss</strong> for <strong>ä, ö, ü, ß</strong>. Articles still matter. A natural sentence outside the listed answers may need comparing with the model.</p><p>Hints help you learn. Unhinted recall is what advances a word in your review schedule. No hearts, no lost lives, and no microphone.</p></section><section class="card settings-card sources-card"><h2>Made for your real tours</h2><p>The routes come from TukTuking. Guiding examples are original learning material, with place details checked against the sources below. Verify current opening hours, fares, and access before a real tour.</p><div class="source-links">${course.sources.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.title)} ${icon('arrow')}</a>`).join('')}</div></section><section class="card settings-card reset-card"><h2>Start a new chapter</h2><p>Reset your local XP, streak, lessons, saved words, and review history. Export a backup first if you may want them later.</p><button class="small-button danger" data-action="reset">Reset learning progress</button></section></div><p class="build-note">InselDeutsch 1.2 · Text only · No ads · No API key · Made for Madeira</p>`;
 }
 
 function render() {
@@ -306,7 +357,11 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-action], [data-page]');if(!button||button.disabled)return;
   if(button.dataset.page){event.preventDefault();navigate(button.dataset.page);return;}
   const action=button.dataset.action,cardId=button.dataset.id;event.preventDefault();
-  if(action==='language'){setLanguage(cardId|| (currentLanguage()==='de'?'en':'de'));render();}
+  if(action==='sync-now')syncClient.syncNow();
+  else if(action==='sync-logout')syncClient.signOut();
+  else if(action==='sync-use-cloud')resolveCloud('cloud');
+  else if(action==='sync-use-local')resolveCloud('local');
+  else if(action==='language'){setLanguage(cardId|| (currentLanguage()==='de'?'en':'de'));render();}
   else if(action==='lesson')startLesson(cardId);
   else if(action==='unit'){ui.unit=ui.unit===cardId?'none':cardId;render();}
   else if(action==='resume'){
@@ -342,6 +397,7 @@ document.addEventListener('click',event=>{
   else if(action==='export')exportBackup();
   else if(action==='export-words')exportWordList();
   else if(action==='import')$('#import-file').click();
+  else if(action==='reset'&&syncClient.getInfo().connected)toast(syncText('Melde dich zuerst von der Cloud ab, bevor du den lokalen Fortschritt zurücksetzt.','Sign out of cloud sync before resetting local progress.'));
   else if(action==='reset')confirmDialog('Reset your learning progress?','This clears the progress saved on this device. You can restore it later only if you keep an exported backup.','Reset progress',()=>{state=defaultState();session=null;persist();navigate('learn');toast('A fresh start. Your next lesson is ready.');},true);
   else if(action==='update'&&ui.updateWaiting){ui.updateRequested=true;if(session&&session.stage!=='complete')saveSession();ui.updateWaiting.postMessage({type:'SKIP_WAITING'});}
 });
@@ -354,6 +410,7 @@ document.addEventListener('change',event=>{
   if(event.target.id==='import-file')importBackup(event.target.files[0]);
 });
 document.addEventListener('submit',event=>{
+  if(event.target.id==='cloud-login'){event.preventDefault();const data=new FormData(event.target);syncClient.signIn(String(data.get('email')).trim(),String(data.get('password')),event.submitter?.value==='signup');return;}
   if(event.target.id==='answer-form'){event.preventDefault();submitAnswer();}
   if(event.target.id==='settings-form'){event.preventDefault();const data=new FormData(event.target);state.profile.name=String(data.get('name')).trim().slice(0,40)||'Petr';state.profile.dailyGoal=Number(data.get('goal'));persist();render();toast('Your preferences are saved.');}
 });
@@ -366,6 +423,13 @@ window.addEventListener('pagehide',()=>{if(session&&session.stage!=='complete')s
 window.addEventListener('storage',event=>{if(event.key==='madeira-deutsch-v1'){const wasPractising=!!session;const fresh=loadState();state=fresh.state;storageWarning=fresh.warning;session=null;if(modal.open)modal.close();render();if(wasPractising)toast('Progress changed in another tab. The latest saved session is ready to continue here.');}});
 
 render();
+if(typeof window.setInterval==='function'){
+  syncClient.schedule(0);
+  window.setInterval(()=>{if(!document.hidden)syncClient.syncNow();},30000);
+  window.addEventListener('online',()=>syncClient.schedule(0));
+  window.addEventListener('focus',()=>syncClient.schedule(0));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncClient.schedule(0);});
+}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ui.offline=true;if(!ui.updateRequested||refreshing)return;refreshing=true;if(session&&session.stage!=='complete')saveSession();location.reload();});

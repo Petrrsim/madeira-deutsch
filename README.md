@@ -110,3 +110,7 @@ The optional browser smoke test requires Playwright and its supported browser ru
 The app's **Settings → Made for your real tours** lists the route and tourism sources. Each tour also links to the operator's original route page. Historical/place facts were checked in December 2026. Example plans and meeting points are language exercises; adapt them to the actual excursion. Verify current access, prices, opening times and operating arrangements with the operator before guiding.
 
 InselDeutsch is a personal learning project and is not an official TukTuking product or a Duolingo affiliate.
+
+## Cloud synchronization (development branch)
+
+Provision a dedicated Supabase project, enable email/password Auth, set the Site URL to the published GitHub Pages app, and allow signup confirmation redirects. Apply `supabase/sync-schema.sql` to that project only. Populate `js/sync-config.js` with its URL and publishable key (never a secret or service-role key), test RLS and the two-device workflow, then publish. Sign in on the laptop first to upload existing progress. Sign in on the phone with the same account. Synchronization runs on focus, connectivity restoration, periodic checks and progress changes. The app preserves offline progress; concurrent edits pause synchronization and require choosing a version after backing up the other. In-progress sessions are device-local. Local exports remain available.
