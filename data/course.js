@@ -432,7 +432,188 @@ const lessons = [
       ['Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'I wish you a pleasant stay on Madeira.', 'jemandem etwas wünschen → Ihnen + einen schönen Aufenthalt', ['Ich wünsche Ihnen einen angenehmen Aufenthalt auf Madeira.']],
       ['Vielen Dank für Ihre Aufmerksamkeit!', 'Thank you very much for your attention!', 'für + accusative → Ihre Aufmerksamkeit', ['Danke für Ihre Aufmerksamkeit!']]
     ],
-    ['End the tour', 'Vielen Dank, das war eine schöne Tour!', 'Thank you very much, that was a lovely tour!', 'Sehr gern! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'My pleasure! I wish you a pleasant stay on Madeira.', 'Sehr gern! Ich wünsche Ihnen …', ['Sehr gerne! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'Gern geschehen! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'Gerne! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.']])
+    ['End the tour', 'Vielen Dank, das war eine schöne Tour!', 'Thank you very much, that was a lovely tour!', 'Sehr gern! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'My pleasure! I wish you a pleasant stay on Madeira.', 'Sehr gern! Ich wünsche Ihnen …', ['Sehr gerne! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'Gern geschehen! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.', 'Gerne! Ich wünsche Ihnen einen schönen Aufenthalt auf Madeira.']]),
+
+  // Additional island stories: preserve all existing lesson and card IDs.
+  lesson(29, 'flavours', 'Poncha: the island in a glass', 'Explain the local drink and its ingredients.', 'camara', 'B1',
+    ['Explain what something is made of', 'Use bestehen aus with the dative. Zum Beispiel introduces an example. Traditional poncha contains sugar cane spirit, honey and lemon juice; versions with orange or passion fruit also exist.', 'Poncha besteht aus Zuckerrohrschnaps, Honig und Zitronensaft.', 'Poncha consists of sugar cane spirit, honey and lemon juice.'],
+    [
+      ['der Zuckerrohrschnaps', 'the sugar cane spirit', '', 'Für Poncha verwendet man Zuckerrohrschnaps.', 'Sugar cane spirit is used for poncha.', ['der Zuckerrohrbrand']],
+      ['der Honig', 'the honey', '', 'Der Honig macht das Getränk süß.', 'The honey makes the drink sweet.'],
+      ['der Zitronensaft', 'the lemon juice', '', 'Traditionell kommt Zitronensaft dazu.', 'Traditionally, lemon juice is added.'],
+      ['mischen', 'to mix', '', 'Man mischt die Zutaten mit einem Holzstab.', 'The ingredients are mixed with a wooden stick.', ['vermischen']],
+      ['das Getränk', 'the drink / beverage', 'die Getränke', 'Poncha ist ein alkoholisches Getränk.', 'Poncha is an alcoholic drink.']
+    ],
+    [
+      ['Poncha besteht aus Zuckerrohrschnaps, Honig und Zitronensaft.', 'Poncha consists of sugar cane spirit, honey and lemon juice.', 'bestehen aus + dative', ['Poncha wird aus Zuckerrohrschnaps, Honig und Zitronensaft gemacht.', 'Poncha enthält Zuckerrohrschnaps, Honig und Zitronensaft.']],
+      ['Es gibt auch Poncha mit Passionsfrucht.', 'There is also poncha with passion fruit.', 'Es gibt auch … mit + dative', ['Poncha gibt es auch mit Passionsfrucht.', 'Es gibt auch Poncha mit Maracuja.']]
+    ],
+    ['What is poncha?', 'Was ist eigentlich Poncha?', 'What exactly is poncha?', 'Das ist ein traditionelles alkoholisches Getränk aus Madeira.', 'It is a traditional alcoholic drink from Madeira.', 'Das ist ein traditionelles … Getränk aus …', ['Poncha ist ein traditionelles alkoholisches Getränk aus Madeira.', 'Das ist ein traditionelles alkoholisches Getränk von Madeira.']]),
+
+  lesson(30, 'flavours', 'Madeira wine: a voyage across the ocean', 'Tell how sea voyages helped shape the famous wine.', 'cabo', 'B1',
+    ['Tell a discovery in the past', 'Als introduces a single event in the past and sends the verb to the end of its clause. In the main clause, bemerken and feststellen introduce what people discovered. Historically, barrels of wine sailed to warm regions and back; heat helped develop the characteristic flavour.', 'Als der Wein zurückkam, bemerkte man, dass er besser schmeckte.', 'When the wine returned, people noticed that it tasted better.'],
+    [
+      ['das Fass', 'the barrel / cask', 'die Fässer', 'Früher transportierte man Wein in Fässern.', 'Wine used to be transported in barrels.'],
+      ['die Seereise', 'the sea voyage', 'die Seereisen', 'Der Wein machte eine lange Seereise.', 'The wine went on a long sea voyage.'],
+      ['die Hitze', 'the heat', '', 'Die Hitze veränderte den Geschmack des Weins.', 'The heat changed the flavour of the wine.'],
+      ['der Geschmack', 'the flavour / taste', 'die Geschmäcker', 'Der Wein entwickelte einen besonderen Geschmack.', 'The wine developed a distinctive flavour.'],
+      ['reifen', 'to mature / age', '', 'Heute lässt man Madeirawein unter warmen Bedingungen reifen.', 'Today Madeira wine is aged in warm conditions.', ['altern']]
+    ],
+    [
+      ['Früher brachte man Weinfässer auf Schiffen über den Atlantik.', 'In the past, wine barrels were carried across the Atlantic on ships.', 'Früher + brachte + man …', ['Früher transportierte man Weinfässer auf Schiffen über den Atlantik.']],
+      ['Als der Wein zurückkam, bemerkte man, dass er besser schmeckte.', 'When the wine returned, people noticed that it tasted better.', 'Als … zurückkam, bemerkte man, dass … schmeckte.', ['Als der Wein zurückkam, stellte man fest, dass er besser schmeckte.']]
+    ],
+    ['Why is Madeira wine special?', 'Warum schmeckt Madeirawein so besonders?', 'Why does Madeira wine taste so distinctive?', 'Auf langen Seereisen veränderte die Hitze den Geschmack des Weins. Heute nutzt man Wärme bei der Reifung.', 'On long sea voyages, the heat changed the flavour of the wine. Today heat is used during ageing.', 'Auf langen Seereisen … die Hitze … Heute nutzt man …', ['Die Hitze veränderte auf langen Seereisen den Geschmack des Weins. Heute nutzt man Wärme bei der Reifung.']]),
+
+  lesson(31, 'flavours', 'Espada: a fish from the deep sea', 'Distinguish black scabbardfish from swordfish and describe the dish.', 'market', 'B1',
+    ['Describe food with the passive', 'Werden + past participle explains how food is caught or served. Espada preta is black scabbardfish, not swordfish. A classic version on Madeira is served with banana.', 'Der Fisch wird oft mit Banane serviert.', 'The fish is often served with banana.'],
+    [
+      ['der Schwarze Degenfisch', 'the black scabbardfish', 'die Schwarzen Degenfische', 'Der Schwarze Degenfisch lebt in der Tiefsee.', 'Black scabbardfish lives in the deep sea.', ['der schwarze Degenfisch', 'der Degenfisch']],
+      ['die Tiefsee', 'the deep sea', '', 'Die Fischer fangen ihn in der Tiefsee.', 'The fishermen catch it in the deep sea.'],
+      ['fangen', 'to catch', '', 'Die Fischer fangen den Fisch im Atlantik.', 'The fishermen catch the fish in the Atlantic.'],
+      ['das Filet', 'the fillet', 'die Filets', 'Das Filet hat einen milden Geschmack.', 'The fillet has a mild flavour.'],
+      ['servieren', 'to serve (food)', '', 'Man serviert den Fisch oft mit Banane.', 'The fish is often served with banana.']
+    ],
+    [
+      ['Espada ist ein Schwarzer Degenfisch und kein Schwertfisch.', 'Espada is a black scabbardfish and not a swordfish.', 'ein … und kein …', ['Espada ist ein schwarzer Degenfisch, kein Schwertfisch.']],
+      ['Der Fisch wird oft mit Banane serviert.', 'The fish is often served with banana.', 'wird + mit Banane + serviert', ['Man serviert den Fisch oft mit Banane.', 'Oft wird der Fisch mit Banane serviert.']]
+    ],
+    ['A question at the market', 'Was ist das für ein langer schwarzer Fisch?', 'What kind of long black fish is that?', 'Das ist der Schwarze Degenfisch. Er lebt in der Tiefsee.', 'That is the black scabbardfish. It lives in the deep sea.', 'Das ist der … Er lebt in der …', ['Das ist ein Schwarzer Degenfisch. Er lebt in der Tiefsee.']]),
+
+  lesson(32, 'flavours', 'Espetada, bolo do caco and prego', 'Recommend classic meat dishes and the local bread.', 'city', 'B1',
+    ['Explain how a dish is prepared', 'Use aus for ingredients and mit for accompaniments. Espetada is traditionally beef grilled on a laurel skewer. Bolo do caco is a round flatbread, often served with garlic butter; prego no bolo do caco is a steak sandwich in this bread.', 'Espetada ist gegrilltes Rindfleisch am Spieß.', 'Espetada is grilled beef on a skewer.'],
+    [
+      ['das Rindfleisch', 'the beef', '', 'Für Espetada nimmt man meistens Rindfleisch.', 'Espetada is usually made with beef.'],
+      ['der Spieß', 'the skewer', 'die Spieße', 'Traditionell grillt man das Fleisch auf einem Lorbeerspieß.', 'Traditionally the meat is grilled on a laurel skewer.'],
+      ['das Fladenbrot', 'the flatbread', 'die Fladenbrote', 'Bolo do caco ist ein rundes Fladenbrot.', 'Bolo do caco is a round flatbread.'],
+      ['die Knoblauchbutter', 'the garlic butter', '', 'Dazu gibt es oft Brot mit Knoblauchbutter.', 'Bread with garlic butter is often served with it.'],
+      ['das Steak', 'the steak', 'die Steaks', 'In einem Prego steckt ein dünnes Steak.', 'A prego contains a thin steak.']
+    ],
+    [
+      ['Espetada ist gegrilltes Rindfleisch am Spieß.', 'Espetada is grilled beef on a skewer.', 'gegrilltes + neuter Rindfleisch', ['Espetada ist gegrilltes Rindfleisch auf einem Spieß.']],
+      ['Bolo do caco ist ein Fladenbrot mit Knoblauchbutter.', 'Bolo do caco is a flatbread with garlic butter.', 'mit + Knoblauchbutter', ['Bolo do caco ist ein Fladenbrot, das man mit Knoblauchbutter isst.']]
+    ],
+    ['Lunch on the island', 'Was ist ein Prego no bolo do caco?', 'What is a prego no bolo do caco?', 'Das ist ein Steak-Sandwich im traditionellen Fladenbrot.', 'It is a steak sandwich in traditional flatbread.', 'Das ist ein … im traditionellen …', ['Das ist ein Sandwich mit Steak im traditionellen Fladenbrot.', 'Ein Prego ist ein Steak-Sandwich im traditionellen Fladenbrot.']]),
+
+  lesson(33, 'environment', 'Four seasons in one day', 'Compare Madeira’s north, south, dry eastern tip and mountains.', 'valley', 'B1',
+    ['Make comparisons with als and während', 'Use the comparative + als for direct comparisons and während for contrasting two places. The south is generally warmer and drier; the north gets more rain. The far eastern peninsula is relatively dry, while snow can fall on the highest peaks in winter.', 'Im Süden ist es meist wärmer und trockener als im Norden.', 'The south is usually warmer and drier than the north.'],
+    [
+      ['das Mikroklima', 'the microclimate', 'die Mikroklimata', 'Madeira hat viele verschiedene Mikroklimata.', 'Madeira has many different microclimates.', ['das Kleinklima']],
+      ['feucht', 'humid / damp', '', 'Der Norden ist oft feucht.', 'The north is often humid.'],
+      ['trocken', 'dry', '', 'Die Ostspitze ist relativ trocken.', 'The eastern tip is relatively dry.'],
+      ['der Nebel', 'the fog', '', 'In den Bergen gibt es oft Nebel.', 'There is often fog in the mountains.'],
+      ['der Schnee', 'the snow', '', 'Im Winter gibt es manchmal Schnee auf den höchsten Gipfeln.', 'In winter there is sometimes snow on the highest peaks.']
+    ],
+    [
+      ['Im Süden ist es meist wärmer und trockener als im Norden.', 'The south is usually warmer and drier than the north.', 'wärmer und trockener als …', ['Im Süden ist es meistens wärmer und trockener als im Norden.']],
+      ['Die Ostspitze ist trocken, während es im Norden häufiger regnet.', 'The eastern tip is dry, whereas it rains more often in the north.', 'während … regnet', ['Während es im Norden häufiger regnet, ist die Ostspitze trocken.']]
+    ],
+    ['Does it ever snow here?', 'Schneit es auf Madeira überhaupt?', 'Does it ever snow on Madeira?', 'Ja, auf den höchsten Gipfeln kann es im Winter schneien.', 'Yes, it can snow on the highest peaks in winter.', 'Ja, auf den höchsten … kann es …', ['Ja, im Winter kann es auf den höchsten Gipfeln schneien.']]),
+
+  lesson(34, 'environment', 'An island of flowers and trees', 'Describe the diversity of vegetation and the island’s gardens.', 'botanical', 'B1',
+    ['Explain origin with stammen aus', 'Stammen aus means to originate from; aus takes the dative. Contrast heimisch (native) and eingeführt (introduced). Madeira has endemic species as well as many plants brought from other regions, especially in gardens.', 'Viele Gartenpflanzen stammen aus anderen Teilen der Welt.', 'Many garden plants come from other parts of the world.'],
+    [
+      ['die Artenvielfalt', 'the diversity of species / biodiversity', '', 'Madeira hat eine große Artenvielfalt.', 'Madeira has great biodiversity.', ['die Biodiversität']],
+      ['der Baum', 'the tree', 'die Bäume', 'Auf Madeira wachsen viele verschiedene Bäume.', 'Many different trees grow on Madeira.'],
+      ['der Farn', 'the fern', 'die Farne', 'Farne wachsen besonders gut an feuchten Orten.', 'Ferns grow particularly well in damp places.'],
+      ['eingeführt', 'introduced (from elsewhere)', '', 'Viele Zierpflanzen wurden eingeführt.', 'Many ornamental plants were introduced.'],
+      ['endemisch', 'endemic', '', 'Manche Pflanzenarten sind auf Madeira endemisch.', 'Some plant species are endemic to Madeira.']
+    ],
+    [
+      ['Viele Gartenpflanzen stammen aus anderen Teilen der Welt.', 'Many garden plants come from other parts of the world.', 'stammen aus + dative', ['Viele Gartenpflanzen kommen aus anderen Teilen der Welt.']],
+      ['Manche Arten kommen nur auf Madeira vor.', 'Some species occur only on Madeira.', 'vorkommen → kommen … vor', ['Einige Arten kommen nur auf Madeira vor.', 'Manche Arten gibt es nur auf Madeira.']]
+    ],
+    ['Why so many plants?', 'Warum gibt es hier so viele verschiedene Pflanzen?', 'Why are there so many different plants here?', 'Das milde Klima und die unterschiedlichen Höhenlagen sorgen für eine große Vielfalt.', 'The mild climate and the different elevations create great diversity.', 'Das milde Klima und die unterschiedlichen … sorgen für …', ['Das milde Klima und die verschiedenen Höhenlagen sorgen für eine große Vielfalt.']]),
+
+  lesson(35, 'environment', 'Laurisilva: the ancient laurel forest', 'Describe the protected forest, its loss and introduced trees.', 'botanical', 'B1',
+    ['Contrast then and now', 'Use früher and heute to contrast past and present. Einst means once. Laurisilva once covered much of Madeira; today about one fifth of the island is covered by this forest. Land clearance and introduced trees, including eucalyptus in some areas, changed the vegetation. The remaining forest is a UNESCO World Heritage Site.', 'Heute bedeckt der Lorbeerwald noch etwa ein Fünftel der Insel.', 'Today the laurel forest still covers around one fifth of the island.'],
+    [
+      ['der Lorbeerwald', 'the laurel forest', 'die Lorbeerwälder', 'Die Laurisilva ist ein alter Lorbeerwald.', 'The Laurisilva is an ancient laurel forest.'],
+      ['bedecken', 'to cover', '', 'Früher bedeckte der Wald große Teile der Insel.', 'The forest once covered large parts of the island.'],
+      ['der Eukalyptus', 'the eucalyptus', 'die Eukalypten', 'Eukalyptus wurde aus anderen Regionen eingeführt.', 'Eucalyptus was introduced from other regions.'],
+      ['verdrängen', 'to displace / crowd out', '', 'Eingeführte Arten können heimische Pflanzen verdrängen.', 'Introduced species can displace native plants.'],
+      ['das Weltnaturerbe', 'the natural World Heritage', '', 'Die Laurisilva gehört seit 1999 zum UNESCO-Weltnaturerbe.', 'The Laurisilva has been part of UNESCO natural World Heritage since 1999.']
+    ],
+    [
+      ['Früher bedeckte der Lorbeerwald große Teile der Insel.', 'The laurel forest once covered large parts of the island.', 'Früher + bedeckte + subject', ['Einst bedeckte der Lorbeerwald große Teile der Insel.']],
+      ['Heute bedeckt der Lorbeerwald noch etwa ein Fünftel der Insel.', 'Today the laurel forest still covers around one fifth of the island.', 'noch etwa ein Fünftel', ['Heute bedeckt der Lorbeerwald noch rund zwanzig Prozent der Insel.', 'Heute bedeckt der Lorbeerwald noch etwa 20 Prozent der Insel.']]
+    ],
+    ['What is Laurisilva?', 'Was ist die Laurisilva?', 'What is the Laurisilva?', 'Das ist ein alter Lorbeerwald, der zum UNESCO-Weltnaturerbe gehört.', 'It is an ancient laurel forest that is part of UNESCO natural World Heritage.', 'Das ist ein alter …, der zum … gehört.', ['Die Laurisilva ist ein alter Lorbeerwald, der zum UNESCO-Weltnaturerbe gehört.']]),
+
+  lesson(36, 'environment', 'Levadas: water and walking', 'Explain the irrigation channels and talk about exploring by rental car.', 'valley', 'B1',
+    ['Explain a purpose with um … zu', 'Use um … zu + infinitive when explaining why something was built or why someone does something. Levadas carry water to agricultural areas, including from the wetter north to the drier south. Paths beside many channels are now popular walks.', 'Man baute die Levadas, um Felder zu bewässern.', 'The levadas were built to irrigate fields.'],
+    [
+      ['der Bewässerungskanal', 'the irrigation channel', 'die Bewässerungskanäle', 'Eine Levada ist ein Bewässerungskanal.', 'A levada is an irrigation channel.', ['der Bewässerungsgraben']],
+      ['bewässern', 'to irrigate', '', 'Das Wasser dient dazu, die Felder zu bewässern.', 'The water is used to irrigate the fields.'],
+      ['der Wanderweg', 'the hiking trail', 'die Wanderwege', 'Neben vielen Levadas verlaufen Wanderwege.', 'Hiking trails run alongside many levadas.'],
+      ['der Mietwagen', 'the rental car', 'die Mietwagen', 'Viele Gäste erkunden die Insel mit einem Mietwagen.', 'Many visitors explore the island in a rental car.', ['das Mietauto']],
+      ['wandern', 'to hike', '', 'Viele Touristen kommen nach Madeira, um zu wandern.', 'Many tourists come to Madeira to hike.']
+    ],
+    [
+      ['Viele Levadas leiten Wasser vom feuchten Norden in den trockeneren Süden.', 'Many levadas carry water from the wet north to the drier south.', 'vom … Norden in den … Süden', ['Viele Levadas führen Wasser vom feuchten Norden in den trockeneren Süden.']],
+      ['Viele Urlauber mieten ein Auto, um die Insel zu erkunden.', 'Many holidaymakers rent a car to explore the island.', 'um die Insel zu erkunden', ['Viele Touristen mieten ein Auto, um die Insel zu erkunden.']]
+    ],
+    ['A hike tomorrow', 'Wofür wurden die Levadas gebaut?', 'What were the levadas built for?', 'Man baute sie, um die Felder zu bewässern. Heute sind viele auch beliebte Wanderwege.', 'They were built to irrigate fields. Today many are also popular hiking trails.', 'Man baute sie, um … Heute sind viele …', ['Sie wurden gebaut, um die Felder zu bewässern. Heute sind viele auch beliebte Wanderwege.']]),
+
+  lesson(37, 'heritage', 'Zarco, settlement and the sugar trade', 'Tell the story of Portuguese settlement and Madeira’s early economy.', 'city', 'B1',
+    ['Tell island history with the simple past', 'Use the simple past to tell a compact historical story: erreichten, begann, wurde. Portuguese navigators João Gonçalves Zarco and Tristão Vaz Teixeira reached Madeira in 1419; organized settlement began in the 1420s. Sugar production later became a major source of wealth and relied in part on enslaved labour.', 'Im 15. Jahrhundert begann die portugiesische Besiedlung.', 'Portuguese settlement began in the 15th century.'],
+    [
+      ['der Seefahrer', 'the navigator / seafarer', 'die Seefahrer', 'Zarco war ein portugiesischer Seefahrer.', 'Zarco was a Portuguese navigator.'],
+      ['die Besiedlung', 'the settlement (process)', '', 'Die portugiesische Besiedlung begann im 15. Jahrhundert.', 'Portuguese settlement began in the 15th century.'],
+      ['das Zuckerrohr', 'the sugar cane', '', 'Auf Madeira wurde viel Zuckerrohr angebaut.', 'A lot of sugar cane was grown on Madeira.'],
+      ['der Handel', 'the trade / commerce', '', 'Der Handel mit Zucker brachte der Insel Wohlstand.', 'The sugar trade brought prosperity to the island.'],
+      ['die Zuckerproduktion', 'the sugar production', '', 'Die Zuckerproduktion war für Madeira sehr wichtig.', 'Sugar production was very important to Madeira.']
+    ],
+    [
+      ['Zarco und Tristão Vaz Teixeira erreichten Madeira im Jahr 1419.', 'Zarco and Tristão Vaz Teixeira reached Madeira in 1419.', 'erreichten + Madeira + im Jahr …', ['Im Jahr 1419 erreichten Zarco und Tristão Vaz Teixeira Madeira.', 'Zarco und Tristao Vaz Teixeira erreichten Madeira 1419.']],
+      ['Der Zuckerhandel brachte der Insel Wohlstand.', 'The sugar trade brought prosperity to the island.', 'brachte + der Insel + Wohlstand', ['Der Handel mit Zucker brachte der Insel Wohlstand.']]
+    ],
+    ['Who was Zarco?', 'Wer war João Gonçalves Zarco?', 'Who was João Gonçalves Zarco?', 'Er war ein portugiesischer Seefahrer und spielte eine wichtige Rolle bei der Besiedlung Madeiras.', 'He was a Portuguese navigator and played an important role in the settlement of Madeira.', 'Er war ein portugiesischer … und spielte …', ['Zarco war ein portugiesischer Seefahrer und spielte eine wichtige Rolle bei der Besiedlung Madeiras.']]),
+
+  lesson(38, 'heritage', 'Pirates and the forts of Funchal', 'Explain the city’s historical coastal defences.', 'market', 'B1',
+    ['Explain cause and purpose', 'Use deshalb for a result (verb second), or um … zu for a purpose. Funchal suffered corsair raids; coastal forts were built to protect the city and its harbour. Fortaleza de São Tiago dates from the early 17th century.', 'Die Festung wurde gebaut, um die Stadt zu schützen.', 'The fortress was built to protect the city.'],
+    [
+      ['der Pirat', 'the pirate', 'die Piraten', 'Früher bedrohten Piraten und Korsaren die Insel.', 'Pirates and corsairs once threatened the island.'],
+      ['der Angriff', 'the attack', 'die Angriffe', 'Die Stadt musste sich vor Angriffen schützen.', 'The city had to protect itself against attacks.'],
+      ['die Festung', 'the fortress / fort', 'die Festungen', 'In der Altstadt steht die Festung São Tiago.', 'The São Tiago fortress stands in the old town.', ['das Fort']],
+      ['verteidigen', 'to defend', '', 'Die Festungen sollten den Hafen verteidigen.', 'The forts were intended to defend the harbour.'],
+      ['errichten', 'to erect / build', '', 'Man errichtete mehrere Festungen an der Küste.', 'Several forts were built along the coast.', ['erbauen']]
+    ],
+    [
+      ['Funchal wurde früher von Korsaren angegriffen.', 'Funchal was attacked by corsairs in the past.', 'wurde + von … + angegriffen', ['Früher wurde Funchal von Korsaren angegriffen.']],
+      ['Die Festung wurde gebaut, um die Stadt zu schützen.', 'The fortress was built to protect the city.', 'wurde gebaut, um … zu schützen', ['Man baute die Festung, um die Stadt zu schützen.']]
+    ],
+    ['The yellow fort', 'Warum gibt es hier eine Festung?', 'Why is there a fortress here?', 'Sie sollte Funchal und den Hafen vor Angriffen schützen.', 'It was intended to protect Funchal and the harbour against attacks.', 'Sie sollte … vor Angriffen …', ['Die Festung sollte Funchal und den Hafen vor Angriffen schützen.']]),
+
+  lesson(39, 'heritage', 'From winding roads to modern tunnels', 'Describe Madeira’s development, EU support and growing tourism.', 'valley', 'B1',
+    ['Connect changes with seit and dadurch', 'Seit describes a starting point that remains relevant today. Portugal joined the European Communities in 1986. European funding helped Madeira improve infrastructure; tunnels and faster roads shortened journeys. Tourism had existed long before then, and improved access supported its growth.', 'Seit dem Beitritt Portugals zur Europäischen Gemeinschaft hat sich viel verändert.', 'A lot has changed since Portugal joined the European Community.'],
+    [
+      ['die Armut', 'the poverty', '', 'Früher lebten viele Menschen auf Madeira in Armut.', 'In the past, many people on Madeira lived in poverty.'],
+      ['der Beitritt', 'the accession / joining', 'die Beitritte', 'Der Beitritt Portugals erfolgte 1986.', 'Portugal joined in 1986.'],
+      ['die Infrastruktur', 'the infrastructure', '', 'Die Infrastruktur wurde modernisiert.', 'The infrastructure was modernised.'],
+      ['der Tunnel', 'the tunnel', 'die Tunnel', 'Viele Tunnel verkürzen heute die Fahrzeiten.', 'Many tunnels now shorten journey times.'],
+      ['der Tourismus', 'the tourism', '', 'Der Tourismus ist ein wichtiger Wirtschaftszweig.', 'Tourism is an important economic sector.']
+    ],
+    [
+      ['Portugal trat 1986 der Europäischen Gemeinschaft bei.', 'Portugal joined the European Community in 1986.', 'beitreten + dative → trat … bei', ['1986 trat Portugal der Europäischen Gemeinschaft bei.']],
+      ['Mit EU-Fördermitteln wurden neue Straßen und Tunnel gebaut.', 'New roads and tunnels were built with EU funding.', 'Mit EU-Fördermitteln + wurden … gebaut', ['Neue Straßen und Tunnel wurden mit EU-Fördermitteln gebaut.']]
+    ],
+    ['How the island changed', 'War es früher genauso einfach, über die Insel zu fahren?', 'Was it as easy to drive around the island in the past?', 'Nein, früher dauerte die Fahrt viel länger. Durch die neuen Tunnel kommt man heute schneller ans Ziel.', 'No, the journey used to take much longer. Thanks to the new tunnels, you can get to your destination faster today.', 'Nein, früher dauerte … Durch … kommt man …', ['Nein, früher dauerten die Fahrten viel länger. Durch die neuen Tunnel kommt man heute schneller ans Ziel.']]),
+
+  lesson(40, 'heritage', 'The Atlantic and Madeira’s beaches', 'Describe warm Atlantic water, volcanic cliffs and imported sand.', 'garajau', 'B1',
+    ['Contrast landscapes with statt and im Vergleich', 'Use im Vergleich zu to compare locations; statt contrasts alternatives. Madeira’s sea is often warmer than off western mainland Portugal, especially in winter. Rocky coasts dominate, with some dark volcanic sand beaches. Machico and Calheta have artificial golden sand beaches using sand imported from Morocco.', 'Auf Madeira gibt es mehr Felsenküsten als lange Sandstrände.', 'Madeira has more rocky coastline than long sandy beaches.'],
+    [
+      ['die Wassertemperatur', 'the water temperature', 'die Wassertemperaturen', 'Die Wassertemperatur ist hier oft höher als vor der portugiesischen Westküste.', 'The water temperature here is often higher than off Portugal’s west coast.'],
+      ['die Felsenküste', 'the rocky coast', 'die Felsenküsten', 'Die Felsenküste ist sehr beeindruckend.', 'The rocky coast is very impressive.'],
+      ['der Sandstrand', 'the sandy beach', 'die Sandstrände', 'Es gibt nur wenige lange Sandstrände auf Madeira.', 'There are only a few long sandy beaches on Madeira.'],
+      ['der Kieselstein', 'the pebble', 'die Kieselsteine', 'Viele Strände bestehen aus Kieselsteinen.', 'Many beaches consist of pebbles.'],
+      ['der Vulkansand', 'the volcanic sand', '', 'Einige Strände haben dunklen Vulkansand.', 'Some beaches have dark volcanic sand.', ['der vulkanische Sand']]
+    ],
+    [
+      ['Das Meer ist hier oft wärmer als vor der Westküste des portugiesischen Festlands.', 'The sea here is often warmer than off the west coast of mainland Portugal.', 'oft wärmer als vor der Westküste …', ['Hier ist das Meer oft wärmer als vor der Westküste des portugiesischen Festlands.']],
+      ['In Machico und Calheta wurde heller Sand aus Marokko aufgeschüttet.', 'In Machico and Calheta, light-coloured sand from Morocco was brought in to create beaches.', 'wurde … aufgeschüttet', ['Für die Strände in Machico und Calheta wurde heller Sand aus Marokko importiert.']]
+    ],
+    ['Where are the sandy beaches?', 'Warum gibt es auf Madeira so wenige helle Sandstrände?', 'Why are there so few light-coloured sandy beaches on Madeira?', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.', 'The island is volcanic in origin. Here there are mainly rocks, pebbles and sometimes black sand.', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem …', ['Die Insel ist vulkanischen Ursprungs. Es gibt hier vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.']])
 ];
 
 // Reviewed alternatives preserve the information in each English prompt.
@@ -550,8 +731,43 @@ const unitSpecs = [
   ['west', 'Along the west coast', 'Fishing stories, vineyards and the Cabo Girão skywalk.', '#397b98', 'boat'],
   ['east', 'Out towards Garajau', 'Coastal views, Cristo Rei and a little uncertainty.', '#4f78a0', 'compass'],
   ['valley', 'Into the mountains', 'Eira do Serrado, the nuns’ valley and local flavours.', '#7c659c', 'mountain'],
-  ['guide', 'Make it your tour', 'Adapt, explain and connect a complete B1 tour.', '#a57929', 'flag']
+  ['guide', 'Make it your tour', 'Adapt, explain and connect a complete B1 tour.', '#a57929', 'flag'],
+  ['flavours', 'Flavours of Madeira', 'Poncha, wine, fish and local food.', '#b16d43', 'boat'],
+  ['environment', 'Nature, weather and levadas', 'Microclimates, plants, laurel forest and walking.', '#4d825f', 'leaf'],
+  ['heritage', 'History and the Atlantic', 'Settlement, forts, modern Madeira and the coast.', '#527996', 'globe']
 ];
+
+const extraGuidingNotes = {
+  camara: [
+    { de: 'Poncha ist ein traditionelles alkoholisches Getränk. Sie besteht meist aus Zuckerrohrschnaps, Honig und Zitronensaft. Man mischt die Zutaten mit einem Holzstab, dem Mexelhote.', en: 'Poncha is a traditional alcoholic drink. It usually consists of sugar cane spirit, honey and lemon juice. The ingredients are mixed with a wooden stick called a mexelhote.' },
+    { de: 'Es gibt auch Varianten mit Orange oder Passionsfrucht. Der Überlieferung nach ist Poncha eng mit den Fischern von Câmara de Lobos verbunden.', en: 'There are also versions with orange or passion fruit. Traditionally, poncha is closely associated with the fishermen of Câmara de Lobos.' }
+  ],
+  cabo: [
+    { de: 'Früher nahm man Weinfässer auf lange Seereisen mit. Einige Fässer kamen nach einer Reise durch warme Regionen wieder nach Madeira zurück. Man stellte fest, dass der Wein einen besonderen Geschmack entwickelt hatte.', en: 'Wine barrels used to be taken on long sea voyages. Some returned to Madeira after travelling through warm regions. People discovered that the wine had developed a distinctive flavour.' },
+    { de: 'Heute nutzt man Wärme bei der Reifung des Madeiraweins. Er ist ein mit Alkohol verstärkter Wein, den es von trocken bis süß gibt.', en: 'Today heat is used to age Madeira wine. It is a fortified wine available in styles ranging from dry to sweet.' }
+  ],
+  market: [
+    { de: 'Der Schwarze Degenfisch heißt auf Portugiesisch Espada preta. Er lebt in der Tiefsee und wird oft als Filet mit Banane serviert. Er ist kein Schwertfisch.', en: 'Black scabbardfish is called espada preta in Portuguese. It lives in the deep sea and is often served as a fillet with banana. It is not swordfish.' },
+    { de: 'Funchal war eine wichtige Handelsstadt. Zum Schutz vor Angriffen von Korsaren errichtete man mehrere Festungen. Die gelbe Festung São Tiago stammt aus dem frühen 17. Jahrhundert.', en: 'Funchal was an important trading city. Several forts were built to protect against corsair raids. The yellow São Tiago fortress dates from the early 17th century.' }
+  ],
+  city: [
+    { de: 'Espetada ist gegrilltes Rindfleisch am Spieß, traditionell auf einem Lorbeerspieß. Dazu isst man oft Bolo do caco, ein rundes Fladenbrot mit Knoblauchbutter. Ein Prego no bolo do caco ist ein Steak-Sandwich in diesem Brot.', en: 'Espetada is grilled beef on a skewer, traditionally a laurel skewer. It is often accompanied by bolo do caco, a round flatbread with garlic butter. A prego no bolo do caco is a steak sandwich in this bread.' },
+    { de: '1419 erreichten die portugiesischen Seefahrer João Gonçalves Zarco und Tristão Vaz Teixeira Madeira. In den 1420er-Jahren begann die planmäßige Besiedlung. Später brachte Zucker, das weiße Gold, der Insel Wohlstand. Auch versklavte Menschen mussten in der Zuckerproduktion arbeiten.', en: 'In 1419 the Portuguese navigators João Gonçalves Zarco and Tristão Vaz Teixeira reached Madeira. Organized settlement began in the 1420s. Later sugar, the white gold, brought prosperity to the island. Enslaved people were also forced to work in sugar production.' }
+  ],
+  botanical: [
+    { de: 'Madeira hat eine große Artenvielfalt. Viele Gartenpflanzen stammen aus anderen Teilen der Welt, während manche einheimischen Arten nur auf Madeira vorkommen. Im feuchten Wald wachsen viele Farne, Moose und Lorbeerbäume.', en: 'Madeira has great biodiversity. Many garden plants come from other parts of the world, whereas some native species occur only on Madeira. Many ferns, mosses and laurel trees grow in the humid forest.' },
+    { de: 'Der Lorbeerwald bedeckte früher große Teile der Insel. Heute nimmt er noch etwa zwanzig Prozent der Inselfläche ein. Rodung und eingeführte Bäume wie Eukalyptus haben die Vegetation verändert; sie können heimische Arten verdrängen. Die Laurisilva gehört seit 1999 zum UNESCO-Weltnaturerbe.', en: 'The laurel forest formerly covered large parts of the island. Today it occupies about twenty percent of the island’s area. Clearing and introduced trees such as eucalyptus have altered the vegetation; they can displace native species. The Laurisilva has been a UNESCO natural World Heritage Site since 1999.' }
+  ],
+  valley: [
+    { de: 'Auf Madeira gibt es viele Mikroklimata. Im Süden ist es meist wärmer und trockener als im Norden. Ganz im Osten, auf der Halbinsel Ponta de São Lourenço, ist es relativ trocken. Auf den höchsten Gipfeln kann es im Winter sogar schneien.', en: 'Madeira has many microclimates. The south is usually warmer and drier than the north. At the far eastern tip, on the Ponta de São Lourenço peninsula, it is relatively dry. It can even snow on the highest peaks in winter.' },
+    { de: 'Die Levadas sind Bewässerungskanäle. Viele leiten Wasser vom regenreichen Norden in den trockeneren Süden. Heute sind die Wege entlang der Kanäle bei Wanderern sehr beliebt. Viele Urlauber mieten ein Auto, erkunden damit die Insel und machen Levada-Wanderungen.', en: 'Levadas are irrigation channels. Many carry water from the rainy north to the drier south. Today the paths along the channels are very popular with hikers. Many holidaymakers rent a car, explore the island and go hiking along the levadas.' },
+    { de: 'Früher lebten viele Menschen hier in Armut. Nach dem Beitritt Portugals zur Europäischen Gemeinschaft im Jahr 1986 halfen europäische Fördermittel beim Ausbau der Infrastruktur. Neue Straßen und Tunnel verkürzten die Fahrzeiten. Der Tourismus existierte schon vorher, entwickelte sich aber weiter.', en: 'In the past, many people here lived in poverty. After Portugal joined the European Community in 1986, European funding helped expand infrastructure. New roads and tunnels shortened journey times. Tourism already existed before that, but continued to develop.' }
+  ],
+  garajau: [
+    { de: 'Das Meer ist hier oft wärmer als vor der Westküste des portugiesischen Festlands. Madeira hat eine zerklüftete Vulkanküste mit vielen Felsen und Klippen. Es gibt auch Kieselstrände und einige natürliche Strände mit schwarzem Sand.', en: 'The sea here is often warmer than off the west coast of mainland Portugal. Madeira has a rugged volcanic coastline with many rocks and cliffs. There are also pebble beaches and some natural black-sand beaches.' },
+    { de: 'Helle Sandstrände sind auf Madeira selten. In Machico und Calheta wurde goldgelber Sand aus Marokko aufgeschüttet. Auf der Nachbarinsel Porto Santo gibt es dagegen einen langen natürlichen Sandstrand.', en: 'Light-coloured sandy beaches are rare on Madeira. Golden sand from Morocco was brought in at Machico and Calheta. By contrast, the neighbouring island of Porto Santo has a long natural sandy beach.' }
+  ]
+};
 
 const tours = [
   {
@@ -671,7 +887,7 @@ const tours = [
       { de: 'Die Gegend ist auch für ihre Kastanienspezialitäten bekannt.', en: 'The area is also known for its chestnut specialities.' }
     ]
   }
-].map(tour => ({ ...tour, lessonIds: lessons.filter(l => l.tourId === tour.id).map(l => l.id) }));
+].map(tour => ({ ...tour, script: [...tour.script, ...(extraGuidingNotes[tour.id] || [])], lessonIds: lessons.filter(l => l.tourId === tour.id).map(l => l.id) }));
 
 export const course = {
   title: 'Madeira Deutsch',
@@ -687,6 +903,23 @@ export const course = {
     { title: 'Visit Madeira — Câmara de Lobos bay and Churchill (1950)', url: 'https://www.visitmadeira.com/pt/onde-ir/madeira/costa-sul/camara-de-lobos/baia-de-camara-de-lobos/' },
     { title: 'Visit Madeira — Cabo Girão viewpoint (580 m)', url: 'https://www.visitmadeira.com/pt/onde-ir/madeira/costa-sul/camara-de-lobos/cabo-girao' },
     { title: 'Visit Madeira — Cristo Rei (1927) and Garajau', url: 'https://visitmadeira.com/pt/o-que-fazer/apaixonados-por-cultura/patrimonio/monumentos-e-arquitetura/estatua-do-cristo-rei-do-garajau/' },
-    { title: 'Visit Madeira — Curral das Freiras, local history and chestnuts', url: 'https://visitmadeira.com/en/where-to-go/madeira/south-coast/camara-de-lobos/curral-das-freiras/' }
+    { title: 'Visit Madeira — Curral das Freiras, local history and chestnuts', url: 'https://visitmadeira.com/en/where-to-go/madeira/south-coast/camara-de-lobos/curral-das-freiras/' },
+    { title: 'Visit Madeira — Poncha', url: 'https://visitmadeira.com/pt/o-que-fazer/apreciadores-de-gastronomia-e-vinho/gastronomia-tradicional/poncha/' },
+    { title: 'Elucidário Madeirense — round-trip wine', url: 'https://elucidariomadeirense.pt/en/a/vinho-de-roda/' },
+    { title: 'Madeira Wine Company — Madeira wine', url: 'https://www.madeirawinecompany.com/en/madeira/madeira-wine.html' },
+    { title: 'Visit Madeira — traditional food', url: 'https://visitmadeira.com/pt/o-que-fazer/apreciadores-de-gastronomia-e-vinho/gastronomia-tradicional/pratos-tipicos/' },
+    { title: 'Visit Madeira — Bolo do Caco', url: 'https://visitmadeira.com/pt/o-que-fazer/apreciadores-de-gastronomia-e-vinho/gastronomia-tradicional/bolo-do-caco/' },
+    { title: 'Visit Madeira — weather and microclimates', url: 'https://visitmadeira.com/en/travel-info/useful-information/weather-in-madeira/' },
+    { title: 'Visit Madeira — Ponta de São Lourenço', url: 'https://visitmadeira.com/en/where-to-go/madeira/east-coast/machico/ponta-de-sao-lourenco/' },
+    { title: 'UNESCO — Laurisilva of Madeira', url: 'https://whc.unesco.org/en/list/934/' },
+    { title: 'IFCN — Madeira regional forest plan', url: 'https://ifcn.madeira.gov.pt/images/Doc_Artigos/Florestas/Profram/PROFRAM.pdf#page=85' },
+    { title: 'Visit Madeira — levadas and walking', url: 'https://visitmadeira.com/en/blog/ellie-green/the-best-off-the-beaten-path-levada-hikes-in-madeira/' },
+    { title: 'Visit Madeira — history of Madeira', url: 'https://www.visitmadeira.com/en/what-to-do/culture-passionates/history/' },
+    { title: 'Visit Madeira — São Tiago fortress', url: 'https://www.visitmadeira.com/en/what-to-do/culture-passionates/heritage/monuments-and-architecture/fortress-of-sao-tiago/' },
+    { title: 'European Commission — infrastructure support in Madeira', url: 'https://ec.europa.eu/regional_policy/projects/projects-database/the-cohesion-fund-a-lever-for-the-sustainable-development-of-the-outermost-regions_en' },
+    { title: 'European Commission — Madeira road investments', url: 'https://eur-lex.europa.eu/legal-content/PT/ALL/?uri=CELEX%3A52024SC0227' },
+    { title: 'Visit Madeira — Calheta sand beach', url: 'https://visitmadeira.com/en/where-to-go/madeira/west-coast/calheta/calheta-sand-beach/' },
+    { title: 'Visit Madeira — Machico sand beach', url: 'https://www.visitmadeira.com/en/where-to-go/madeira/east-coast/machico/banda-dalem-beach' },
+    { title: 'Visit Madeira — sand beaches', url: 'https://www.visitmadeira.com/en/what-to-do/sea-lovers/beaches/sand-beaches/' }
   ]
 };

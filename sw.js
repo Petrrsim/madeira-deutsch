@@ -3,7 +3,7 @@
  * Bump VERSION whenever any precached file changes. The active worker serves
  * one complete version until a waiting update is accepted (or all tabs close).
  */
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `insel-deutsch:${encodeURIComponent(SCOPE)}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;

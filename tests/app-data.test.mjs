@@ -106,8 +106,8 @@ function answerCurrent(app, wrong = false) {
 }
 
 test('all lessons, units and nine real tours have valid cross references', () => {
-  assert.equal(course.lessons.length, 28);
-  assert.equal(course.units.length, 7);
+  assert.equal(course.lessons.length, 40);
+  assert.equal(course.units.length, 10);
   assert.equal(course.tours.length, 9);
   unique(course.lessons.map(value => value.id), 'Lesson IDs');
   unique(course.units.map(value => value.id), 'Unit IDs');
@@ -143,8 +143,8 @@ test('all lessons, units and nine real tours have valid cross references', () =>
   }
 });
 
-test('224 cards have stable unique IDs and accept their model answers and alternatives', () => {
-  assert.equal(allCards.length, 224);
+test('320 cards have stable unique IDs and accept their model answers and alternatives', () => {
+  assert.equal(allCards.length, 320);
   unique(allCards.map(card => card.id), 'Card IDs');
   unique(course.lessons.flatMap(lesson => lesson.words.map(word => word.de)), 'German vocabulary entries');
   for (const card of allCards) {
@@ -188,7 +188,7 @@ test('every page renders the current curriculum without missing property placeho
   }
 });
 
-test('all 28 real lesson decks can be completed using their model answers', () => {
+test('all 40 real lesson decks can be completed using their model answers', () => {
   const { app } = appHarness();
   for (const lesson of course.lessons) {
     app.startLesson(lesson.id);
@@ -201,8 +201,8 @@ test('all 28 real lesson decks can be completed using their model answers', () =
     assert.equal(app.getState().lessons[lesson.id].bestAccuracy, 100);
     assert.equal(app.getState().activeSession, null);
   }
-  assert.equal(engine.getStats(app.getState()).lessonsCompleted, 28);
-  assert.equal(engine.getStats(app.getState()).wordsSeen, 140);
+  assert.equal(engine.getStats(app.getState()).lessonsCompleted, 40);
+  assert.equal(engine.getStats(app.getState()).wordsSeen, 200);
 });
 
 test('a missed answer gets a repair exercise without falsely advancing recall', () => {

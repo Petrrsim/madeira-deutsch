@@ -4,9 +4,9 @@ A personal German refresher for a returning B1 speaker who guides tuk-tuk tours 
 
 ## The app
 
-- **28 lessons in seven chapters**, from welcoming your first guests to telling a connected story about the island.
-- **140 vocabulary entries**, each with an example, an English translation, and noun articles and plurals where applicable.
-- **56 practical phrases and 28 guided guest conversations**, with more than 400 reviewed answer alternatives.
+- **40 lessons in ten chapters**, from welcoming your first guests to telling a connected story about the island.
+- **200 vocabulary entries**, each with an example, an English translation, and noun articles and plurals where applicable.
+- **80 practical phrases and 40 guided guest conversations**, with more than 400 reviewed answer alternatives.
 - **Nine tour phrasebooks** based on [TukTuking's routes](https://www.tuktuking.pt/tours): Funchal City and Old Town, Old Town and Farmers Market, Monte Toboggan and Old Town, Botanical Garden, Monte Palace, Câmara de Lobos, Cabo Girão, Garajau and Cristo Rei, and Eira do Serrado and Nuns Valley.
 - A choice of daily XP goals, progress levels, milestones, a daily streak, and a spaced review queue.
 - Typing, multiple choice, sentence building, a searchable wordbook, saved cards, and CSV vocabulary export.
@@ -56,7 +56,7 @@ On Mac, use the same published address in a current browser. Supported Safari ve
 2. Complete the next lesson in **Learn**. You can study the five words first or go directly to the exercises.
 3. Before driving, open **Tour practice** for the route you are guiding. Read the pocket script and practise a guest reply.
 
-There are no locked chapters. Jump to a relevant tour whenever you need it. The course is designed as 28 daily steps, but progress is self-paced.
+There are no locked chapters. Jump to a relevant tour whenever you need it. The course is designed as 40 daily steps, but progress is self-paced.
 
 ## Answers and learning progress
 
@@ -106,6 +106,8 @@ npm test
 The optional browser smoke test requires Playwright and its supported browser runtime. See the browser test file for prerequisites if it is included. Real-device Safari testing is still the best check for the specific iOS version in use.
 
 ## Content sources
+
+The 1.3 island-stories expansion adds lessons 29–40 without renumbering the original lessons or cards: local food and drink, weather, biodiversity, levadas, history, development and the Atlantic. Additional bilingual guiding notes are attached to relevant existing tours. Update all devices before studying the new lessons, so older offline app versions do not filter out unfamiliar card IDs during cloud synchronization.
 
 The app's **Settings → Made for your real tours** lists the route and tourism sources. Each tour also links to the operator's original route page. Historical/place facts were checked in December 2026. Example plans and meeting points are language exercises; adapt them to the actual excursion. Verify current access, prices, opening times and operating arrangements with the operator before guiding.
 
