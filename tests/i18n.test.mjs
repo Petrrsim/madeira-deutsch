@@ -20,9 +20,9 @@ test('all lesson, grammar, chapter and tour labels are localized', () => {
 });
 test('dynamic review, streak and feedback messages are translated', () => {
   assert.equal(tr('12 XP to your daily goal'), 'Noch 12 XP bis zum Tagesziel');
-  assert.equal(tr('DAY 03 OF 40 · ABOUT 8 MIN'), 'TAG 03 VON 40 · CA. 8 MIN.');
-  assert.equal(tr('28 / 40 lessons'), '28 / 40 Lektionen');
-  assert.equal(tr('Finish all 40 lessons'), 'Schließe alle 40 Lektionen ab');
+  assert.equal(tr('DAY 03 OF 48 · ABOUT 8 MIN'), 'TAG 03 VON 48 · CA. 8 MIN.');
+  assert.equal(tr('28 / 48 lessons'), '28 / 48 Lektionen');
+  assert.equal(tr('Finish all 48 lessons'), 'Schließe alle 48 Lektionen ab');
   assert.equal(tr('Richtig! Well done.'), 'Richtig! Gut gemacht.');
   assert.equal(tr('2 cards are ready for more practice. You can find them in Review.'), '2 Karten brauchen noch Übung. Du findest sie unter Wiederholen.');
 });

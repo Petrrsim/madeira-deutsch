@@ -613,7 +613,95 @@ const lessons = [
       ['Das Meer ist hier oft wärmer als vor der Westküste des portugiesischen Festlands.', 'The sea here is often warmer than off the west coast of mainland Portugal.', 'oft wärmer als vor der Westküste …', ['Hier ist das Meer oft wärmer als vor der Westküste des portugiesischen Festlands.']],
       ['In Machico und Calheta wurde heller Sand aus Marokko aufgeschüttet.', 'In Machico and Calheta, light-coloured sand from Morocco was brought in to create beaches.', 'wurde … aufgeschüttet', ['Für die Strände in Machico und Calheta wurde heller Sand aus Marokko importiert.']]
     ],
-    ['Where are the sandy beaches?', 'Warum gibt es auf Madeira so wenige helle Sandstrände?', 'Why are there so few light-coloured sandy beaches on Madeira?', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.', 'The island is volcanic in origin. Here there are mainly rocks, pebbles and sometimes black sand.', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem …', ['Die Insel ist vulkanischen Ursprungs. Es gibt hier vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.']])
+    ['Where are the sandy beaches?', 'Warum gibt es auf Madeira so wenige helle Sandstrände?', 'Why are there so few light-coloured sandy beaches on Madeira?', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.', 'The island is volcanic in origin. Here there are mainly rocks, pebbles and sometimes black sand.', 'Die Insel ist vulkanischen Ursprungs. Hier gibt es vor allem …', ['Die Insel ist vulkanischen Ursprungs. Es gibt hier vor allem Felsen, Kieselsteine und manchmal schwarzen Sand.']]),
+
+  lesson(41,
+    "jeep-west",
+    "Into the west by 4×4",
+    "Introduce the jeep safari and the southern coast.",
+    "jeep-west",
+    "B1",
+    ["Explain an itinerary with vorhaben", "Vorhaben is separable: we plan to do something (Wir haben vor, … zu …). Describe the plan flexibly: the West Tour includes Câmara de Lobos, Cabo Girão, Ribeira Brava, Ponta do Sol and off-road paths near Canhas; order may vary.", "Wir haben vor, heute den Westen der Insel zu erkunden.", "We plan to explore the west of the island today."],
+    [["der Geländewagen", "the off-road vehicle", "die Geländewagen", "Wir fahren heute mit einem Geländewagen.", "We are travelling in an off-road vehicle today.", ["das Allradfahrzeug"]], ["der Allradantrieb", "the four-wheel drive", "", "Der Wagen hat Allradantrieb.", "The vehicle has four-wheel drive."], ["die Schotterstraße", "the gravel road", "die Schotterstraßen", "Bei Canhas fahren wir auf einer Schotterstraße.", "Near Canhas we drive on a gravel road."], ["sich anschnallen", "to fasten one's seat belt", "", "Schnallen Sie sich bitte an.", "Please fasten your seat belt."], ["die Südküste", "the south coast", "die Südküsten", "Wir fahren zunächst an der Südküste entlang.", "First we drive along the south coast."]],
+    [["Wir fahren heute mit einem Geländewagen durch den Westen Madeiras.", "Today we are driving through western Madeira in an off-road vehicle.", "mit + dative", ["Heute fahren wir mit einem Geländewagen durch den Westen Madeiras."]], ["Schnallen Sie sich bitte an, bevor wir losfahren.", "Please fasten your seat belts before we set off.", "bevor sends losfahren to the end", ["Bitte schnallen Sie sich an, bevor wir losfahren."]]],
+    ["Will we go off-road?", "Fahren wir auch abseits der asphaltierten Straßen?", "Will we also drive off paved roads?", "Ja, wenn die Bedingungen es erlauben, fahren wir auch auf unbefestigten Wegen.", "Yes, if conditions allow, we will also drive on unpaved tracks.", "wenn … erlauben, fahren wir …", ["Ja, wir fahren auch auf unbefestigten Wegen, wenn die Bedingungen es erlauben."]]),
+
+  lesson(42,
+    "jeep-west",
+    "Paúl da Serra and Fanal",
+    "Describe the plateau, mist and ancient til trees.",
+    "jeep-west",
+    "B1",
+    ["Describe age and origin", "Seit + dative describes how long a state lasts; jahrhundertealt means centuries old. Fanal is part of the Laurisilva and is famous for its old til trees (Ocotea foetens). Some trees predate Portuguese settlement.", "Manche Bäume sind mehrere Jahrhunderte alt.", "Some trees are several centuries old."],
+    [["die Hochebene", "the plateau", "die Hochebenen", "Paúl da Serra ist eine Hochebene.", "Paúl da Serra is a plateau."], ["der Baumstamm", "the tree trunk", "die Baumstämme", "Die Baumstämme sind oft knorrig.", "The tree trunks are often gnarled."], ["jahrhundertealt", "centuries old", "", "In Fanal stehen jahrhundertealte Bäume.", "There are centuries-old trees in Fanal."], ["knorrig", "gnarled", "", "Die Äste sind knorrig.", "The branches are gnarled."], ["die Feuchtigkeit", "the moisture / humidity", "", "Die Feuchtigkeit ist wichtig für den Wald.", "Moisture is important for the forest."]],
+    [["Paúl da Serra ist eine Hochebene im Westen Madeiras.", "Paúl da Serra is a plateau in western Madeira.", "im Westen + genitive", ["Paúl da Serra ist eine Hochebene im Westen von Madeira."]], ["Der Wald von Fanal ist für seine jahrhundertealten Til-Bäume bekannt.", "Fanal forest is known for its centuries-old til trees.", "bekannt für + accusative", ["Fanal ist für seine jahrhundertealten Til-Bäume bekannt."]]],
+    ["How old are the trees?", "Wie alt sind diese Bäume?", "How old are these trees?", "Manche Bäume sind mehrere Jahrhunderte alt und stammen aus der Zeit vor der portugiesischen Besiedlung.", "Some trees are several centuries old and date from before Portuguese settlement.", "Manche Bäume sind … alt und stammen …", ["Einige Bäume sind mehrere Jahrhunderte alt und stammen aus der Zeit vor der portugiesischen Besiedlung."]]),
+
+  lesson(43,
+    "jeep-west",
+    "Porto Moniz: volcanic pools",
+    "Explain how natural seawater pools formed and arrange a lunch break.",
+    "jeep-west",
+    "B1",
+    ["Explain natural processes with entstanden", "Entstehen takes sein in the perfect: sind entstanden. The pools at Porto Moniz developed as volcanic lava cooled; seawater flows into the rocky basins. Do not promise swimming: access depends on conditions.", "Die Becken sind durch das Abkühlen von Lava entstanden.", "The pools formed as lava cooled."],
+    [["das Naturbecken", "the natural pool", "die Naturbecken", "Porto Moniz ist für seine Naturbecken bekannt.", "Porto Moniz is known for its natural pools."], ["die Lava", "the lava", "", "Die Lava kühlte ab und wurde fest.", "The lava cooled down and solidified."], ["abkühlen", "to cool down", "", "Die Lava muss zuerst abkühlen.", "The lava must cool down first."], ["das Meerwasser", "the seawater", "", "Die Becken füllen sich mit Meerwasser.", "The pools fill with seawater."], ["die Mittagspause", "the lunch break", "die Mittagspausen", "Wir machen hier eine Mittagspause.", "We are taking a lunch break here."]],
+    [["Die natürlichen Becken sind durch das Abkühlen von Lava entstanden.", "The natural pools formed as lava cooled.", "sind … entstanden", ["Durch das Abkühlen von Lava sind die natürlichen Becken entstanden."]], ["Hier haben Sie Zeit zum Mittagessen und für einen Spaziergang.", "Here you have time for lunch and a walk.", "Zeit zum + nominalised infinitive", ["Sie haben hier Zeit zum Mittagessen und für einen Spaziergang."]]],
+    ["Can we swim?", "Können wir in den Becken schwimmen?", "Can we swim in the pools?", "Das hängt von den Bedingungen und den örtlichen Hinweisen ab.", "That depends on the conditions and local instructions.", "abhängen von + dative", ["Es hängt von den Bedingungen und den örtlichen Hinweisen ab."]]),
+
+  lesson(44,
+    "jeep-west",
+    "Seixal, waterfalls and the north coast",
+    "Describe black sand, the Bridal Veil waterfall and the return via São Vicente.",
+    "jeep-west",
+    "B1",
+    ["Make a visual comparison", "Aussehen wie compares appearance. The Véu da Noiva waterfall gets its name from its resemblance to a bridal veil. Seixal is known for dark volcanic sand and green mountains; the return can lead via São Vicente and Serra de Água.", "Der Wasserfall sieht aus wie ein Brautschleier.", "The waterfall looks like a bridal veil."],
+    [["der Wasserfall", "the waterfall", "die Wasserfälle", "Der Wasserfall stürzt von der Klippe ins Meer.", "The waterfall plunges from the cliff towards the sea."], ["der Brautschleier", "the bridal veil", "die Brautschleier", "Véu da Noiva bedeutet Brautschleier.", "Véu da Noiva means bridal veil."], ["die Nordküste", "the north coast", "die Nordküsten", "Die Nordküste ist oft feuchter als der Süden.", "The north coast is often wetter than the south."], ["die Brandung", "the surf", "", "Die Brandung an der Nordküste kann kräftig sein.", "The surf on the north coast can be powerful."], ["die Rückfahrt", "the return journey", "die Rückfahrten", "Die Rückfahrt führt über São Vicente.", "The return journey goes via São Vicente."]],
+    [["Seixal ist für seinen schwarzen Vulkansand bekannt.", "Seixal is known for its black volcanic sand.", "für + accusative", ["Seixal ist bekannt für seinen schwarzen Vulkansand."]], ["Der Wasserfall sieht aus wie ein Brautschleier.", "The waterfall looks like a bridal veil.", "sieht aus wie …", ["Der Wasserfall sieht wie ein Brautschleier aus."]]],
+    ["Why is the coast so green?", "Warum ist die Nordküste so grün?", "Why is the north coast so green?", "Hier regnet es häufiger als im Süden, deshalb ist die Vegetation so üppig.", "It rains more often here than in the south, which is why the vegetation is so lush.", "deshalb + verb + subject", ["Weil es hier häufiger regnet als im Süden, ist die Vegetation so üppig."]]),
+
+  lesson(45,
+    "jeep-east",
+    "Poiso and Pico do Areeiro",
+    "Describe the drive into the central mountains and changing visibility.",
+    "jeep-east",
+    "B1",
+    ["Use altitude with auf and über", "Auf … Metern Höhe states altitude; … Meter über dem Meeresspiegel means above sea level. Pico do Areeiro is 1,818 metres high, the third-highest summit on Madeira after Pico Ruivo and Pico das Torres. Visibility depends on weather.", "Wir befinden uns auf etwa 1.818 Metern Höhe.", "We are at an altitude of about 1,818 metres."],
+    [["der Meeresspiegel", "the sea level", "", "Wir sind hoch über dem Meeresspiegel.", "We are high above sea level."], ["die Gebirgskette", "the mountain range", "die Gebirgsketten", "Hier sehen Sie die zentrale Gebirgskette.", "Here you can see the central mountain range."], ["die Sichtweite", "the visibility / range of vision", "die Sichtweiten", "Die Sichtweite kann sich schnell ändern.", "Visibility can change quickly."], ["der Sonnenaufgang", "the sunrise", "die Sonnenaufgänge", "Viele Besucher kommen zum Sonnenaufgang.", "Many visitors come for sunrise."], ["die Wolkendecke", "the cloud layer", "die Wolkendecken", "Manchmal liegt die Wolkendecke unter uns.", "Sometimes the cloud layer is below us."]],
+    [["Der Pico do Areeiro liegt 1.818 Meter über dem Meeresspiegel.", "Pico do Areeiro is 1,818 metres above sea level.", "liegt … über dem Meeresspiegel", ["Der Pico do Areeiro ist 1818 Meter hoch."]], ["An klaren Tagen kann man von hier aus Porto Santo sehen.", "On clear days you can see Porto Santo from here.", "an + dative plural", ["Bei guter Sicht kann man von hier aus Porto Santo sehen."]]],
+    ["Are we above the clouds?", "Sind wir hier über den Wolken?", "Are we above the clouds here?", "Bei gutem Wetter kann die Wolkendecke unter uns liegen, aber das ist nicht garantiert.", "In good weather the cloud layer can lie below us, but that is not guaranteed.", "kann … liegen; aber …", ["Die Wolkendecke kann bei gutem Wetter unter uns liegen, aber das ist nicht garantiert."]]),
+
+  lesson(46,
+    "jeep-east",
+    "Ribeiro Frio and Balcões",
+    "Introduce the forest walk and explain access and the meeting point.",
+    "jeep-east",
+    "B1",
+    ["Give clear instructions with solange and bis", "Use bis for a deadline or destination. Ribeiro Frio means cold stream; the PR11 Vereda dos Balcões follows a levada through the forest to a viewpoint. Check current access, booking and conditions before the excursion.", "Wir treffen uns später wieder am vereinbarten Treffpunkt.", "We meet again later at the agreed meeting point."],
+    [["der Bach", "the stream", "die Bäche", "Ribeiro Frio bedeutet kalter Bach.", "Ribeiro Frio means cold stream."], ["der Hinweg", "the outward walk", "die Hinwege", "Der Hinweg führt durch den Wald.", "The outward walk leads through the forest."], ["der Rückweg", "the way back", "die Rückwege", "Der Rückweg führt auf demselben Weg zurück.", "The way back follows the same path."], ["die Eintrittsgebühr", "the entrance fee", "die Eintrittsgebühren", "Für manche Wanderwege gibt es eine Eintrittsgebühr.", "Some hiking trails have an entrance fee."], ["die Reservierung", "the reservation", "die Reservierungen", "Bitte prüfen Sie Ihre Reservierung.", "Please check your reservation."]],
+    [["Der Wanderweg zu den Balcões führt durch den Lorbeerwald.", "The trail to Balcões leads through the laurel forest.", "durch + accusative", ["Der Weg zu den Balcões führt durch den Lorbeerwald."]], ["Bitte kommen Sie zum vereinbarten Treffpunkt zurück.", "Please return to the agreed meeting point.", "zurückkommen is separable", ["Kommen Sie bitte zum vereinbarten Treffpunkt zurück."]]],
+    ["Do we need a reservation?", "Brauchen wir eine Reservierung für den Wanderweg?", "Do we need a reservation for the trail?", "Wir prüfen die aktuellen Zugangsbedingungen, bevor wir losgehen.", "We will check the current access conditions before setting off.", "bevor … losgehen", ["Bevor wir losgehen, prüfen wir die aktuellen Zugangsbedingungen."]]),
+
+  lesson(47,
+    "jeep-east",
+    "Santana: the traditional houses",
+    "Talk about traditional rural architecture and a lunch stop.",
+    "jeep-east",
+    "B1",
+    ["Describe materials and purpose", "Bestehen aus + dative describes materials. Santana's traditional triangular houses were built from wood, with steep thatched roofs that help rainwater run off. Some are preserved as regional heritage.", "Die Dächer sind mit Stroh gedeckt.", "The roofs are covered with straw."],
+    [["das Strohdach", "the thatched roof", "die Strohdächer", "Die Häuser haben steile Strohdächer.", "The houses have steep thatched roofs."], ["das Holz", "the wood", "die Hölzer", "Früher baute man die Häuser aus Holz.", "In the past, houses were built from wood."], ["dreieckig", "triangular", "", "Die Häuser haben eine dreieckige Form.", "The houses have a triangular shape."], ["das Regenwasser", "the rainwater", "", "Das Regenwasser läuft am Dach ab.", "Rainwater runs off the roof."], ["das Kulturerbe", "the cultural heritage", "", "Die Häuser gehören zum Kulturerbe der Insel.", "The houses are part of the island’s cultural heritage."]],
+    [["Die traditionellen Häuser von Santana haben steile Strohdächer.", "Santana's traditional houses have steep thatched roofs.", "haben + accusative plural", ["Die traditionellen Häuser in Santana haben steile Strohdächer."]], ["Das steile Dach lässt das Regenwasser gut ablaufen.", "The steep roof allows rainwater to run off easily.", "lassen + infinitive", ["Durch das steile Dach kann das Regenwasser gut ablaufen."]]],
+    ["Why are the roofs triangular?", "Warum sind die Dächer so steil?", "Why are the roofs so steep?", "Damit das Regenwasser besser ablaufen kann.", "So that rainwater can run off more easily.", "damit + verb at end", ["Die Dächer sind so steil, damit das Regenwasser besser ablaufen kann."]]),
+
+  lesson(48,
+    "jeep-east",
+    "Porto da Cruz and the eastern peninsula",
+    "Explain sugar cane rum production, Guindaste and the dry eastern landscape.",
+    "jeep-east",
+    "B1",
+    ["Describe production with wird hergestellt", "The passive wird hergestellt aus explains what a product is made from. Engenho do Norte in Porto da Cruz dates to 1927 and produces Madeira rum from sugar cane. The eastern peninsula is much drier and more exposed to wind than the laurel forest.", "Rum wird aus Zuckerrohrsaft hergestellt.", "Rum is made from sugar cane juice."],
+    [["die Brennerei", "the distillery", "die Brennereien", "In Porto da Cruz besuchen wir eine Rum-Brennerei.", "In Porto da Cruz we visit a rum distillery."], ["der Zuckerrohrsaft", "the sugar cane juice", "die Zuckerrohrsäfte", "Rum wird aus Zuckerrohrsaft hergestellt.", "Rum is made from sugar cane juice."], ["die Gärung", "the fermentation", "die Gärungen", "Bei der Gärung entsteht Alkohol.", "Alcohol forms during fermentation."], ["die Halbinsel", "the peninsula", "die Halbinseln", "Ponta de São Lourenço ist eine Halbinsel.", "Ponta de São Lourenço is a peninsula."], ["karg", "barren / sparse", "", "Die Landschaft an der Ostspitze ist eher karg.", "The landscape at the eastern tip is rather barren."]],
+    [["In Porto da Cruz wird Rum aus Zuckerrohrsaft hergestellt.", "In Porto da Cruz rum is made from sugar cane juice.", "wird … hergestellt", ["Rum wird in Porto da Cruz aus Zuckerrohrsaft hergestellt."]], ["Die Halbinsel Ponta de São Lourenço ist viel trockener als der Lorbeerwald.", "The Ponta de São Lourenço peninsula is much drier than the laurel forest.", "viel trockener als …", ["Ponta de São Lourenço ist viel trockener als der Lorbeerwald."]]],
+    ["Why is the east so different?", "Warum wachsen hier so wenige Bäume?", "Why do so few trees grow here?", "Die Ostspitze ist relativ trocken und dem Wind stark ausgesetzt.", "The far eastern tip is relatively dry and very exposed to the wind.", "dem Wind ausgesetzt", ["Hier ist es relativ trocken, und die Ostspitze ist dem Wind stark ausgesetzt."]])
 ];
 
 // Reviewed alternatives preserve the information in each English prompt.
@@ -734,7 +822,9 @@ const unitSpecs = [
   ['guide', 'Make it your tour', 'Adapt, explain and connect a complete B1 tour.', '#a57929', 'flag'],
   ['flavours', 'Flavours of Madeira', 'Poncha, wine, fish and local food.', '#b16d43', 'boat'],
   ['environment', 'Nature, weather and levadas', 'Microclimates, plants, laurel forest and walking.', '#4d825f', 'leaf'],
-  ['heritage', 'History and the Atlantic', 'Settlement, forts, modern Madeira and the coast.', '#527996', 'globe']
+  ['heritage', 'History and the Atlantic', 'Settlement, forts, modern Madeira and the coast.', '#527996', 'globe'],
+  ['jeep-west', 'Jeep safari: West Madeira', 'Off-road tracks, Fanal, volcanic pools and the north coast.', '#8a6c45', 'mountain'],
+  ['jeep-east', 'Jeep safari: East Madeira', 'High peaks, Balcões, Santana, rum and the eastern peninsula.', '#587c80', 'compass']
 ];
 
 const extraGuidingNotes = {
@@ -886,6 +976,104 @@ const tours = [
       { de: 'Der Überlieferung nach fanden Nonnen hier Zuflucht.', en: 'According to tradition, nuns found refuge here.' },
       { de: 'Die Gegend ist auch für ihre Kastanienspezialitäten bekannt.', en: 'The area is also known for its chestnut specialities.' }
     ]
+  },
+  {
+    "id": "jeep-west",
+    "title": "Safari Madeira — Full-Day West Jeep Tour",
+    "shortTitle": "Jeep West",
+    "description": "Guide a 4×4 adventure across the western plateau, forest and north coast. The order and stops can change with conditions.",
+    "sourceUrl": "https://www.safarimadeira.com/jeep-tours/madeira-west-island-tour/",
+    "script": [
+      {
+        "de": "Herzlich willkommen zu unserer Jeep-Safari! Heute erkunden wir den Westen Madeiras. Die Reihenfolge der Stopps kann sich je nach Wetter und Straßenverhältnissen ändern.",
+        "en": "Welcome to our jeep safari! Today we explore the west of Madeira. The order of stops may change according to weather and road conditions."
+      },
+      {
+        "de": "Wir fahren nach Câmara de Lobos, einem traditionellen Fischerdorf, und besuchen nach Möglichkeit auch die Steilklippe Cabo Girão, die etwa 580 Meter über das Meer hinausragt.",
+        "en": "We drive to Câmara de Lobos, a traditional fishing village, and if possible also visit the Cabo Girão sea cliff, which rises about 580 metres above the sea."
+      },
+      {
+        "de": "Bei Ribeira Brava bietet der Aussichtspunkt São Sebastião einen Blick über das Tal und die Südküste. In Richtung Ponta do Sol und Canhas sehen wir Terrassenfelder und ländliche Siedlungen.",
+        "en": "Near Ribeira Brava, São Sebastião viewpoint overlooks the valley and south coast. Towards Ponta do Sol and Canhas we see terraced fields and rural settlements."
+      },
+      {
+        "de": "Wenn die Strecke befahrbar ist, fahren wir ein Stück abseits der asphaltierten Straßen. Bitte bleiben Sie während der Fahrt angeschnallt.",
+        "en": "If the track is passable, we will drive a section off paved roads. Please keep your seat belts fastened while driving."
+      },
+      {
+        "de": "Paúl da Serra ist eine Hochebene. Hier oben kann es deutlich kühler und nebliger sein als an der Küste.",
+        "en": "Paúl da Serra is a plateau. Up here it can be considerably cooler and foggier than on the coast."
+      },
+      {
+        "de": "In Fanal wachsen alte Til-Bäume, eine Art des Lorbeerwaldes. Einige stammen aus der Zeit vor der portugiesischen Besiedlung. Die Laurisilva gehört seit 1999 zum UNESCO-Weltnaturerbe.",
+        "en": "Ancient til trees, a species of laurel forest tree, grow in Fanal. Some date from before Portuguese settlement. The Laurisilva has been part of UNESCO natural World Heritage since 1999."
+      },
+      {
+        "de": "In Porto Moniz sehen Sie natürliche Becken aus Lavagestein. Meerwasser kann in diese Becken fließen. Hier machen wir eine Mittagspause; ob Sie baden können, hängt von den Bedingungen vor Ort ab.",
+        "en": "In Porto Moniz you can see natural pools formed from volcanic rock. Seawater can flow into these pools. We will take a lunch break here; swimming depends on local conditions."
+      },
+      {
+        "de": "Seixal ist für seinen schwarzen Vulkansand und die grünen Berge bekannt. Der Wasserfall Véu da Noiva erinnert an einen Brautschleier.",
+        "en": "Seixal is known for its black volcanic sand and green mountains. Véu da Noiva waterfall resembles a bridal veil."
+      },
+      {
+        "de": "Auf der Rückfahrt über São Vicente und Serra de Água erleben wir noch einmal den Kontrast zwischen der feuchten Nordseite und dem wärmeren Süden.",
+        "en": "On the return via São Vicente and Serra de Água we experience once more the contrast between the wet northern side and the warmer south."
+      },
+      {
+        "de": "Bitte merken Sie sich den Treffpunkt. Sagen Sie mir Bescheid, falls Sie eine Pause brauchen.",
+        "en": "Please remember the meeting point. Let me know if you need a break."
+      }
+    ]
+  },
+  {
+    "id": "jeep-east",
+    "title": "Safari Madeira — Full Day East Jeep Tour",
+    "shortTitle": "Jeep East",
+    "description": "Guide the mountain landscapes, a levada walk, traditional houses, rum distillery and the dry eastern peninsula.",
+    "sourceUrl": "https://www.safarimadeira.com/jeep-tours/madeira-east-island-tour/",
+    "script": [
+      {
+        "de": "Willkommen zu unserer Osttour! Von Funchal fahren wir über Poiso in die Berge. Das Wetter kann sich mit der Höhe schnell verändern.",
+        "en": "Welcome to our east tour! From Funchal we drive into the mountains via Poiso. The weather can change quickly with altitude."
+      },
+      {
+        "de": "Der Pico do Areeiro liegt 1.818 Meter über dem Meeresspiegel. Er ist der dritthöchste Gipfel Madeiras. Der Pico Ruivo ist mit 1.862 Metern der höchste.",
+        "en": "Pico do Areeiro lies 1,818 metres above sea level. It is Madeira’s third-highest summit. Pico Ruivo is the highest at 1,862 metres."
+      },
+      {
+        "de": "Wenn die Sicht gut ist, können wir vielleicht Porto Santo sehen. Manchmal befinden wir uns oberhalb der Wolkendecke.",
+        "en": "If visibility is good, we may be able to see Porto Santo. Sometimes we are above the cloud layer."
+      },
+      {
+        "de": "In Ribeiro Frio, dem kalten Bach, beginnt der Wanderweg zu den Balcões. Wir folgen einer Levada durch den Lorbeerwald bis zum Aussichtspunkt, sofern der Zugang möglich ist.",
+        "en": "The trail to Balcões begins at Ribeiro Frio, the cold stream. We follow a levada through the laurel forest to the viewpoint, if access is possible."
+      },
+      {
+        "de": "Bitte prüfen Sie die erforderliche Reservierung und halten Sie sich an die örtlichen Hinweise. Wir vereinbaren vor dem Spaziergang einen Treffpunkt.",
+        "en": "Please check the required reservation and follow local instructions. We will agree a meeting point before the walk."
+      },
+      {
+        "de": "Auf dem Weg nach Santana fahren wir, wenn möglich, auf unbefestigten Wegen. In Santana sind die traditionellen Holzhäuser mit steilen Strohdächern besonders bekannt.",
+        "en": "On the way to Santana we drive on unpaved tracks where possible. Santana is especially famous for its traditional wooden houses with steep thatched roofs."
+      },
+      {
+        "de": "Die steilen Dächer lassen Regenwasser ablaufen. Hier machen wir eine Mittagspause. Später halten wir am Aussichtspunkt Guindaste, wenn es die Bedingungen erlauben.",
+        "en": "The steep roofs let rainwater run off. We take a lunch break here. Later we stop at Guindaste viewpoint if conditions allow."
+      },
+      {
+        "de": "In Porto da Cruz steht die historische Brennerei Engenho do Norte aus dem Jahr 1927. Aus Zuckerrohrsaft wird durch Gärung und Destillation Rum hergestellt. Je nach Saison kann man unterschiedliche Schritte der Produktion sehen.",
+        "en": "Porto da Cruz is home to the historic Engenho do Norte distillery dating from 1927. Rum is made from sugar cane juice by fermentation and distillation. Different stages of production can be seen depending on the season."
+      },
+      {
+        "de": "An der Ponta de São Lourenço sehen Sie eine ganz andere Landschaft. Die Halbinsel ist relativ trocken, windig und hat nur wenige Bäume. Man erkennt die vulkanischen Felsformationen besonders gut.",
+        "en": "At Ponta de São Lourenço you can see a very different landscape. The peninsula is relatively dry and windy, with few trees. The volcanic rock formations are particularly easy to see."
+      },
+      {
+        "de": "Jetzt fahren wir zurück nach Funchal. Vielen Dank für Ihre Aufmerksamkeit! Ich hoffe, Sie haben die Ostseite Madeiras genossen.",
+        "en": "Now we drive back to Funchal. Thank you for your attention! I hope you have enjoyed the east side of Madeira."
+      }
+    ]
   }
 ].map(tour => ({ ...tour, script: [...tour.script, ...(extraGuidingNotes[tour.id] || [])], lessonIds: lessons.filter(l => l.tourId === tour.id).map(l => l.id) }));
 
@@ -920,6 +1108,15 @@ export const course = {
     { title: 'European Commission — Madeira road investments', url: 'https://eur-lex.europa.eu/legal-content/PT/ALL/?uri=CELEX%3A52024SC0227' },
     { title: 'Visit Madeira — Calheta sand beach', url: 'https://visitmadeira.com/en/where-to-go/madeira/west-coast/calheta/calheta-sand-beach/' },
     { title: 'Visit Madeira — Machico sand beach', url: 'https://www.visitmadeira.com/en/where-to-go/madeira/east-coast/machico/banda-dalem-beach' },
-    { title: 'Visit Madeira — sand beaches', url: 'https://www.visitmadeira.com/en/what-to-do/sea-lovers/beaches/sand-beaches/' }
+    { title: 'Visit Madeira — sand beaches', url: 'https://www.visitmadeira.com/en/what-to-do/sea-lovers/beaches/sand-beaches/' },
+    {"title": "Safari Madeira — West Jeep Tour", "url": "https://www.safarimadeira.com/jeep-tours/madeira-west-island-tour/"},
+    {"title": "Safari Madeira — East Jeep Tour", "url": "https://www.safarimadeira.com/jeep-tours/madeira-east-island-tour/"},
+    {"title": "Visit Madeira — São Sebastião viewpoint", "url": "https://visitmadeira.com/en/where-to-go/madeira/west-coast/ribeira-brava/sao-sebastiao-viewpoint/"},
+    {"title": "Visit Madeira — Fanal", "url": "https://visitmadeira.com/en/where-to-go/madeira/north-coast/porto-moniz/fanal/"},
+    {"title": "Visit Madeira — Porto Moniz natural pools", "url": "https://visitmadeira.com/en/where-to-go/madeira/north-coast/porto-moniz/natural-pools-of-porto-moniz"},
+    {"title": "Visit Madeira — Pico do Areeiro", "url": "https://www.visitmadeira.com/en/where-to-go/madeira/madeira-peaks/pico-do-areeiro/"},
+    {"title": "Visit Madeira — PR11 Balcões", "url": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-11-vereda-dos-balcoes/"},
+    {"title": "Visit Madeira — Santana traditional houses", "url": "https://www.visitmadeira.com/en/where-to-go/madeira/north-coast/santana/casas-de-santana/"},
+    {"title": "Visit Madeira — Engenho do Norte", "url": "https://visitmadeira.com/en/where-to-go/madeira/east-coast/machico/engenhos-do-norte/"}
   ]
 };
